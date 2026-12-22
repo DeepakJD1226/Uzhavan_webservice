@@ -1,0 +1,8 @@
+.venv
+runtime
+models/*
+__pycache__
+.pytest_cache
+.env
+.git
+examples/*.wav

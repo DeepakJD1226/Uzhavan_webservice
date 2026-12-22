@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d31">
+  <title>Uzhavan AIR · உழவன் ஏர்</title>
+  <link rel="icon" href="/static/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js?v=2.0.0"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Uzhavan AIR home"><span class="brand-icon"><img src="/static/leaf.svg" alt=""></span><span>Uzhavan <b>AIR</b><small lang="ta">உழவன் ஏர்</small></span></a>
+  <nav><span class="region">TAMIL NADU · தமிழ்நாடு</span><button class="quiet" id="settings-open">⚙ <span>Settings / அமைப்புகள்</span></button></nav>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow"><span class="dot"></span> YOUR CROP CARE COMPANION</p>
+      <h1>A healthier crop starts<br>with a closer look<span>.</span></h1>
+      <p class="tamil-intro" lang="ta">உங்கள் பயிரைப் புரிந்துகொள்ள, ஒரு படம் போதும் ஆரம்பிக்க.</p>
+      <p class="intro-copy">Share a leaf photo, describe the symptoms, or speak in Tamil or English.<br>Get a possible cause, a seven-day care plan, and Tamil audio.</p>
+    </div>
+    <div class="intro-art" aria-hidden="true"><div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="stem"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="leaf leaf-c"></div><span class="art-tag">Observe. Understand. Care.</span></div>
+  </section>
+  <div class="workspace">
+    <section class="input-panel panel" aria-labelledby="input-heading">
+      <div class="panel-heading"><span class="step">01</span><div><h2 id="input-heading">Tell us about your crop</h2><p lang="ta">உங்கள் பயிரைப் பற்றி கூறுங்கள்</p></div></div>
+      <button id="new-case" type="button" class="secondary">New case / புதிய ஆய்வு</button>
+      <p class="field-hint">Photo identification: tomato, potato, maize and bell pepper. Other crops use symptom text.<br><span lang="ta">பட அடையாளம்: தக்காளி, உருளைக்கிழங்கு, மக்காச்சோளம், குடைமிளகாய். பிற பயிர்களுக்கு அறிகுறிகளை எழுதுங்கள்.</span></p>
+      <form id="crop-form">
+        <div class="field-grid">
+          <label>Crop <span lang="ta">/ பயிர்</span><select name="crop" id="crop"><option value="auto">Select crop / பயிர்</option></select></label>
+          <label>District <span lang="ta">/ மாவட்டம்</span><input name="district" placeholder="e.g. Erode / ஈரோடு" maxlength="80"></label>
+        </div>
+        <label class="field-title" for="image">Leaf photo <span lang="ta">/ இலைப் படம்</span><em>Optional / விருப்பம்</em></label>
+        <div class="dropzone" id="dropzone">
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose crop image">
+          <div id="upload-prompt"><div class="upload-icon">↥</div><strong>Choose a photo or drop it here</strong><span lang="ta">படத்தைத் தேர்வு செய்யுங்கள்</span><small>JPG, PNG, WebP · up to 8 MB</small></div>
+          <img id="image-preview" alt="Selected crop photo" hidden>
+          <button id="remove-image" type="button" class="remove" hidden aria-label="Remove photo">×</button>
+        </div>
+        <p class="field-hint">Use natural light. Include the affected leaf and its edges.<br><span lang="ta">இயற்கை வெளிச்சத்தில் இலையின் முழுப் பகுதியையும் காட்டுங்கள்.</span></p>
+        <div class="label-row"><label for="symptoms">What do you notice? <span lang="ta">/ அறிகுறிகள்</span></label><span id="char-count">0 / 2500</span></div>
+        <textarea id="symptoms" name="text" maxlength="2500" rows="5" placeholder="My tomato leaves have brown spots with rings…&#10;தக்காளி இலைகளில் வளையங்களுடன் பழுப்பு புள்ளிகள்…"></textarea>
+        <div class="voice-row"><button id="record" type="button" class="secondary">● <span>Record voice / பேசுங்கள்</span></button><label class="audio-upload" for="audio-input">Upload audio / ஒலி பதிவேற்று<input id="audio-input" type="file" accept="audio/*,.webm,.m4a" hidden></label></div>
+        <div class="audio-controls"><label for="voice-language">Voice language / குரல் மொழி</label><select id="voice-language"><option value="auto">Auto-detect / தானாக</option><option value="ta">தமிழ்</option><option value="en">English</option></select></div>
+        <label class="field-hint"><input id="append-voice" type="checkbox"> Add voice to existing text / ஏற்கனவே உள்ள உரையுடன் குரல் உரையைச் சேர்க்கவும்</label>
+        <p id="voice-status" class="field-hint" aria-live="polite">Review and correct the transcript before analysing.<br><span lang="ta">ஆய்வுக்கு முன் குரல் உரையைச் சரிபார்த்து திருத்துங்கள்.</span></p>
+        <details class="context-details"><summary>More crop details <span lang="ta">/ கூடுதல் விவரங்கள்</span></summary><div class="field-grid">
+          <label>Growth stage / வளர்ச்சி நிலை<select name="growth_stage"><option value="unknown">Not sure / தெரியவில்லை</option><option value="seedling">Seedling / நாற்று</option><option value="vegetative">Vegetative / வளர்ச்சி</option><option value="flowering">Flowering / பூக்கும் நிலை</option><option value="fruiting">Fruiting / காய்க்கும் நிலை</option><option value="harvest">Harvest / அறுவடை</option></select></label>
+          <label>Days affected / பாதித்த நாட்கள்<input name="days_affected" type="number" min="0" max="365" placeholder="e.g. 3"></label>
+        </div></details>
+        <label class="checkbox"><input type="checkbox" name="rapid_spread"><span>Spreading quickly or many plants affected<br><span lang="ta">வேகமாகப் பரவுகிறது அல்லது பல செடிகள் பாதித்துள்ளன</span></span></label>
+        <div id="error" class="error" role="alert" hidden></div>
+        <button type="submit" class="primary" id="analyze"><span>Understand my crop</span><span lang="ta">பயிரை ஆய்வு செய்யுங்கள்</span><b>↗</b></button>
+        <p class="privacy">Photos and recordings are removed after processing. Reports expire after <span id="retention">24</span> hours.<br><span lang="ta">ஆய்வுக்குப் பிறகு படமும் குரல் பதிவும் நீக்கப்படும்.</span></p>
+      </form>
+    </section>
+    <section class="results-panel" aria-labelledby="results-heading" aria-live="polite">
+      <div class="panel result-empty" id="empty-state"><div class="empty-top"><span class="step">02</span><span>YOUR CROP REPORT</span></div><div class="empty-visual"><img src="/static/leaf.svg" alt=""><i></i></div><h2 id="results-heading">A clear next step for your crop.</h2><p lang="ta">உங்கள் பயிருக்கான அடுத்த நடவடிக்கை.</p><p class="muted">Your bilingual report will appear here.<br>Every report includes a Tamil audio download.</p><div class="feature-list"><div><b>01</b><span>Possible cause<small lang="ta">சாத்தியமான காரணம்</small></span></div><div><b>02</b><span>Seven-day care plan<small lang="ta">ஏழுநாள் பராமரிப்புத் திட்டம்</small></span></div><div><b>03</b><span>Listen in Tamil<small lang="ta">தமிழில் கேளுங்கள்</small></span></div></div><div class="try-example"><span>Try a text example / எடுத்துக்காட்டு</span><button type="button" id="example">Tomato leaf spots <span>↗</span></button></div></div>
+      <div class="panel progress-card" id="progress" hidden><div class="spinner"></div><h2>Looking at the evidence…</h2><p lang="ta">ஆதாரங்களை ஆய்வு செய்கிறோம்…</p><p id="progress-text">Models may take a minute on a laptop. The Tamil audio is prepared with the report.</p></div>
+      <div id="result" hidden>
+        <div class="panel diagnosis-card"><div class="result-toolbar"><span id="result-status" class="pill"></span><button type="button" class="quiet" id="print">Print / அச்சிடு</button></div><h2 id="diagnosis-en"></h2><h3 id="diagnosis-ta" lang="ta"></h3><div id="summary" class="bilingual"></div><div class="check-box"><strong>What to check / சரிபார்க்க வேண்டியவை</strong><div id="check" class="bilingual"></div></div><div id="alternatives"></div><div id="questions"></div><div id="urgency" class="urgency bilingual"></div></div>
+        <div class="audio-card"><div class="audio-heading"><div class="audio-symbol">◖))</div><div><h3>Your report, spoken in Tamil</h3><p lang="ta">முழு அறிக்கையையும் தமிழில் கேளுங்கள்</p></div></div><audio id="tamil-audio" controls preload="metadata"></audio><div class="audio-bottom"><span id="audio-description"></span><button class="audio-download" id="audio-download" type="button">↓ Download audio / பதிவிறக்கு</button></div></div>
+        <div class="plan-section"><div class="section-heading"><div><p class="eyebrow">SMALL STEPS, EVERY DAY</p><h2>Your seven-day care plan</h2><p lang="ta">ஏழுநாள் பராமரிப்புத் திட்டம்</p></div><div class="language-tabs" role="group" aria-label="Plan display language"><button class="active" data-lang="both">Both</button><button data-lang="ta">தமிழ்</button><button data-lang="en">English</button></div></div><div id="plan"></div><p class="plan-note">A monitoring schedule, not a guaranteed cure. Get help sooner if symptoms worsen.<br><span lang="ta">இது கண்காணிப்புத் திட்டம்; குணமாகும் உத்தரவாதம் அல்ல. பாதிப்பு அதிகரித்தால் உடனே உதவி பெறுங்கள்.</span></p></div>
+        <div class="panel evidence-card"><h3>Sources behind this report / ஆதாரங்கள்</h3><div id="sources"></div><div id="caution" class="caution bilingual"></div><div id="warnings"></div><div class="report-actions"><button class="secondary" type="button" id="download-json">↓ Download report / அறிக்கை</button><button class="quiet" type="button" id="delete-case">Delete / நீக்கு</button></div><details class="trace"><summary>Research details / ஆய்வு விவரங்கள்</summary><pre id="trace"></pre></details></div>
+      </div>
+    </section>
+  </div>
+  <footer><span>UZHAVAN AIR 2.0 <b>·</b> Built for clearer crop conversations.</span><span>Evidence first. Local expertise always.</span></footer>
+</main>
+<dialog id="settings-dialog"><form method="dialog"><h2>Connection settings</h2><p>For a server with access protection, enter the key given by the operator.</p><label>Server access key<input id="access-key" type="password" autocomplete="off"></label><p class="field-hint">Stored only in this tab’s session. Microphone recording needs localhost or HTTPS.</p><div id="health-status"></div><div class="dialog-actions"><button class="secondary" type="button" id="health-check">Check services</button><button class="primary" id="settings-save" value="save">Save & close</button></div></form></dialog>
+</body></html>

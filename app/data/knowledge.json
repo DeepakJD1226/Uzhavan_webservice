@@ -1,0 +1,1684 @@
+{
+  "version": "2.0.0-2026-10-15",
+  "scope_note": "20 differential topics for 7 crops. Source summaries and translations are not yet agronomist/bilingual-reviewer approved. Seven-day scheduling is an application monitoring protocol, not a published cure regimen.",
+  "crops": [
+    {
+      "id": "tomato",
+      "name": {
+        "en": "Tomato",
+        "ta": "தக்காளி"
+      },
+      "aliases": [
+        "tomato",
+        "தக்காளி",
+        "thakkali"
+      ]
+    },
+    {
+      "id": "rice",
+      "name": {
+        "en": "Rice / paddy",
+        "ta": "நெல்"
+      },
+      "aliases": [
+        "rice",
+        "paddy",
+        "நெல்",
+        "நெற்பயிர்",
+        "நெல்லில்",
+        "nel"
+      ]
+    },
+    {
+      "id": "chilli",
+      "name": {
+        "en": "Chilli / capsicum",
+        "ta": "மிளகாய்"
+      },
+      "aliases": [
+        "chilli",
+        "chili",
+        "pepper",
+        "capsicum",
+        "மிளகாய்",
+        "milagai"
+      ]
+    },
+    {
+      "id": "banana",
+      "name": {
+        "en": "Banana",
+        "ta": "வாழை"
+      },
+      "aliases": [
+        "banana",
+        "வாழை",
+        "vazhai"
+      ]
+    },
+    {
+      "id": "maize",
+      "name": {
+        "en": "Maize / corn",
+        "ta": "மக்காச்சோளம்"
+      },
+      "aliases": [
+        "maize",
+        "corn",
+        "மக்காச்சோளம்",
+        "makka",
+        "மக்காச்சோள"
+      ]
+    },
+    {
+      "id": "groundnut",
+      "name": {
+        "en": "Groundnut",
+        "ta": "நிலக்கடலை"
+      },
+      "aliases": [
+        "groundnut",
+        "peanut",
+        "நிலக்கடலை",
+        "கடலை",
+        "kadalai"
+      ]
+    },
+    {
+      "id": "potato",
+      "name": {
+        "en": "Potato",
+        "ta": "உருளைக்கிழங்கு"
+      },
+      "aliases": [
+        "potato",
+        "உருளைக்கிழங்கு"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "T01",
+      "title": "Tomato early blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html",
+      "section": "Symptoms; integrated disease management",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2023-06",
+      "expert_reviewed": false
+    },
+    {
+      "id": "T02",
+      "title": "Tomato late blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_8.html",
+      "section": "Symptoms; integrated disease management",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2023-01",
+      "expert_reviewed": false
+    },
+    {
+      "id": "T03",
+      "title": "Tomato bacterial wilt",
+      "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_5.html",
+      "section": "Symptoms; survival and spread",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2023-06",
+      "expert_reviewed": false
+    },
+    {
+      "id": "T04",
+      "title": "Tomato bacterial canker",
+      "url": "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_9.html",
+      "section": "Symptoms; field sanitation",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2023-06",
+      "expert_reviewed": false
+    },
+    {
+      "id": "N01",
+      "title": "Tomato diseases",
+      "url": "https://nhb.gov.in/pdf/vegetable/tomato/tom002.pdf",
+      "section": "Bacterial leaf spot (p. 3); leaf curl virus (p. 4); symptoms only",
+      "publisher": "National Horticulture Board, Government of India",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "R01",
+      "title": "Rice blast symptoms",
+      "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_1.html",
+      "section": "Leaf, node and neck blast",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "R02",
+      "title": "Rice blast management",
+      "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/another%20methods_rice_1.html",
+      "section": "Favourable conditions; weed hosts",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "R03",
+      "title": "Rice brown spot",
+      "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_2.html",
+      "section": "Symptoms",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "R04",
+      "title": "Rice bacterial leaf blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_3.html",
+      "section": "Symptoms; favourable conditions",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "R05",
+      "title": "Rice sheath blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_6.html",
+      "section": "Symptoms; prevention of water movement",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "B01",
+      "title": "Banana crop protection",
+      "url": "https://agritech.tnau.ac.in/expert_system/banana/cropprotection.html",
+      "section": "Panama wilt; yellow Sigatoka: symptoms and cultural control",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "C01",
+      "title": "Chilli fruit rot and die-back",
+      "url": "https://agritech.tnau.ac.in/crop_protection/chilli_diseases_2.html",
+      "section": "Symptoms; disease-free seed",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2023-06",
+      "expert_reviewed": false
+    },
+    {
+      "id": "C02",
+      "title": "Chilli bacterial leaf spot",
+      "url": "https://agritech.tnau.ac.in/crop_protection/chilli_diseases_4.html",
+      "section": "Symptoms; field sanitation",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2023-06",
+      "expert_reviewed": false
+    },
+    {
+      "id": "C03",
+      "title": "Chilli anthracnose fruit symptoms",
+      "url": "https://agritech.tnau.ac.in/crop_protection/chilli_phdiseases_2.html",
+      "section": "Fruit symptoms",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "M01",
+      "title": "Maize leaf blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/maize_disease_new/maize_2.html",
+      "section": "Symptoms; survival in residues",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "M02",
+      "title": "Maize common rust",
+      "url": "https://agritech.tnau.ac.in/crop_protection/maize_disease_new/maize_4.html",
+      "section": "Symptoms; alternate hosts",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "G01",
+      "title": "Groundnut leaf spot and rust",
+      "url": "https://agritech.tnau.ac.in/org_farm/orgfarm_prac_agri_groundnut_diseases.html",
+      "section": "Early/late leaf spot; sanitation",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": "2014-12",
+      "expert_reviewed": false
+    },
+    {
+      "id": "P01",
+      "title": "Potato early blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_potato_2.html",
+      "section": "Symptoms; disease management",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "P02",
+      "title": "Potato late blight",
+      "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_potato_1.html",
+      "section": "Symptoms; infected seed tubers",
+      "publisher": "Tamil Nadu Agricultural University",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "P03",
+      "title": "Potato early blight: monitoring",
+      "url": "https://ipm.ucanr.edu/agriculture/potato/early-blight/",
+      "section": "Monitoring; cultural practices (not US chemical recommendations)",
+      "publisher": "University of California Statewide IPM Program",
+      "accessed": "2026-10-14",
+      "published_or_updated": null,
+      "expert_reviewed": false
+    },
+    {
+      "id": "N01",
+      "title": "Tomato diseases: Septoria leaf spot and mosaic",
+      "url": "https://nhb.gov.in/pdf/vegetable/tomato/tom002.pdf",
+      "section": "Septoria Leaf Spot; Tomato Mosaic",
+      "publisher": "National Horticulture Board",
+      "accessed": "2026-10-15",
+      "published_or_updated": "not stated",
+      "expert_reviewed": false
+    }
+  ],
+  "symptoms": {
+    "rings": [
+      "concentric",
+      "target-like",
+      "target like",
+      "bulls eye",
+      "bull's eye",
+      "rings",
+      "வளைய",
+      "வட்ட வளைய"
+    ],
+    "brown_spots": [
+      "brown spot",
+      "brown patches",
+      "பழுப்பு புள்ளி",
+      "பழுப்பு நிறப் புள்ளி",
+      "பழுப்பு நிற புள்ளி"
+    ],
+    "older": [
+      "older leaves",
+      "lower leaves",
+      "old leaves",
+      "கீழ் இலை",
+      "முதிர்ந்த இலை",
+      "பழைய இலை",
+      "கீழ் உள்ள இலை"
+    ],
+    "yellow_halo": [
+      "yellow halo",
+      "yellow margin",
+      "yellow border",
+      "மஞ்சள் வளைய",
+      "மஞ்சள் ஓரம்"
+    ],
+    "water_soaked": [
+      "water soaked",
+      "water-soaked",
+      "greasy",
+      "நீர் கசிந்த",
+      "நீரில் நனைந்த",
+      "ஈரமான புள்ளி",
+      "ஈரப் புள்ளி"
+    ],
+    "white_mould": [
+      "white mould",
+      "white mold",
+      "white growth",
+      "வெள்ளை பூஞ்சை",
+      "வெண்ணிற பூஞ்சை"
+    ],
+    "rapid": [
+      "rapidly",
+      "spreading fast",
+      "quickly",
+      "rapid spread",
+      "வேகமாக",
+      "விரைவாக"
+    ],
+    "wilt": [
+      "wilting",
+      "wilt",
+      "drooping",
+      "வாடி",
+      "வாட்டம்",
+      "வாடுகிறது",
+      "வாடுகின்ற"
+    ],
+    "stem_ooze": [
+      "ooze",
+      "white liquid",
+      "பிசின்",
+      "வெள்ளை திரவம்"
+    ],
+    "stem_cracks": [
+      "stem crack",
+      "canker",
+      "stem streak",
+      "தண்டு வெடிப்பு",
+      "தண்டில் பிளவு"
+    ],
+    "fruit_spots": [
+      "fruit spots",
+      "spots on fruit",
+      "fruit spot",
+      "காயில் புள்ளி",
+      "பழத்தில் புள்ளி",
+      "காய்களில் புள்ளி"
+    ],
+    "white_halo": [
+      "white halo",
+      "white border",
+      "வெள்ளை வளைய"
+    ],
+    "curl": [
+      "curl",
+      "crinkled",
+      "சுருட்டு",
+      "சுருண்ட",
+      "சுருங்கி"
+    ],
+    "stunting": [
+      "stunted",
+      "stunting",
+      "short plants",
+      "வளர்ச்சி குன்றி",
+      "வளர்ச்சி குறை"
+    ],
+    "whitefly": [
+      "whitefly",
+      "whiteflies",
+      "வெள்ளை ஈ",
+      "வெள்ளைஈ"
+    ],
+    "spindle": [
+      "spindle",
+      "diamond shaped",
+      "diamond-shaped",
+      "கண் வடிவ",
+      "கதிர் வடிவ",
+      "நீள்வட்ட"
+    ],
+    "grey_center": [
+      "grey centre",
+      "gray center",
+      "grey center",
+      "சாம்பல் மைய",
+      "நடுவில் சாம்பல்",
+      "gray centre",
+      "grey centered",
+      "gray centered",
+      "சாம்பல் நிற மையம்"
+    ],
+    "neck_damage": [
+      "neck",
+      "panicle",
+      "கழுத்து",
+      "கதிர் ஒடிந்து"
+    ],
+    "oval": [
+      "oval spot",
+      "round spot",
+      "வட்டமான புள்ளி",
+      "முட்டை வடிவ"
+    ],
+    "grain_spots": [
+      "grain discolo",
+      "grain spots",
+      "கருமையான மணி",
+      "தானிய நிறம்",
+      "grain discoloration",
+      "grain discolouration",
+      "discolored grain"
+    ],
+    "wavy_edge": [
+      "wavy",
+      "leaf margin",
+      "leaf edge",
+      "அலை போன்ற",
+      "இலை ஓர",
+      "இலையின் ஓர"
+    ],
+    "straw": [
+      "straw coloured",
+      "straw colored",
+      "straw yellow",
+      "வைக்கோல் நிற",
+      "வைக்கோல் மஞ்சள்"
+    ],
+    "sheath": [
+      "sheath",
+      "water line",
+      "water level",
+      "இலை உறை",
+      "இலைஉறை",
+      "நீர் மட்ட"
+    ],
+    "yellow_streak": [
+      "yellow streak",
+      "yellow stripe",
+      "மஞ்சள் கோடு",
+      "மஞ்சள் வரி"
+    ],
+    "dry_leaf": [
+      "drying",
+      "dried leaves",
+      "dry leaves",
+      "காய்ந்து",
+      "உலர்ந்து"
+    ],
+    "vascular": [
+      "vascular",
+      "reddish brown inside",
+      "தண்டின் உள்ளே பழுப்பு",
+      "உட்புறம் பழுப்பு"
+    ],
+    "dieback": [
+      "dieback",
+      "die-back",
+      "twig",
+      "நுனி கருகல்",
+      "கிளை நுனி",
+      "நுனியிலிருந்து"
+    ],
+    "fruit_rot": [
+      "fruit rot",
+      "rotting fruit",
+      "காய் அழுகல்",
+      "காய்கள் அழுகி",
+      "பழம் அழுகி"
+    ],
+    "flower_drop": [
+      "flower drop",
+      "flowers fall",
+      "பூ உதிர்வு",
+      "பூக்கள் உதிர்"
+    ],
+    "pustules": [
+      "pustule",
+      "rust coloured",
+      "rust-colored",
+      "powdery brown",
+      "துரு",
+      "புடைப்பு",
+      "பொடி போன்ற",
+      "rust pustules",
+      "துரு நிறப் புடைப்புகள்",
+      "துரு நிற புடைப்புகள்"
+    ],
+    "cigar": [
+      "cigar",
+      "long lesion",
+      "நீண்ட புள்ளி",
+      "நீளமான புள்ளி"
+    ],
+    "defoliation": [
+      "falling leaves",
+      "leaf drop",
+      "defoliation",
+      "இலை உதிர்வு",
+      "இலைகள் உதிர்"
+    ],
+    "black_spots": [
+      "black spot",
+      "dark spot",
+      "கருப்பு புள்ளி",
+      "கரும்புள்ளி"
+    ],
+    "small_spots": [
+      "small spots",
+      "tiny spots",
+      "சிறிய புள்ளி",
+      "சின்ன புள்ளி"
+    ],
+    "dark_border": [
+      "dark border",
+      "black border",
+      "கருமையான ஓரம்",
+      "கருப்பு ஓரம்"
+    ],
+    "mottling": [
+      "mottled",
+      "mottling",
+      "mosaic",
+      "light and dark green",
+      "தேமல்",
+      "வெளிர் மற்றும் அடர் பச்சை"
+    ],
+    "distorted": [
+      "distorted",
+      "deformed",
+      "சிதைந்த இலை",
+      "உருமாறிய இலை"
+    ]
+  },
+  "conditions": [
+    {
+      "id": "tomato_early_blight",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato early blight",
+        "ta": "தக்காளி முன்பருவ இலைக்கருகல்"
+      },
+      "symptom_ids": [
+        "brown_spots",
+        "rings",
+        "older",
+        "yellow_halo"
+      ],
+      "check": {
+        "en": "Look for brown leaf spots with rings and a yellow edge.",
+        "ta": "இலைகளில் வளையங்களும் மஞ்சள் ஓரமும் கொண்ட பழுப்பு புள்ளிகளைப் பாருங்கள்."
+      },
+      "source_ids": [
+        "T01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Tomato early blight",
+        "தக்காளி முன்பருவ இலைக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato early blight on tomato leaves. Look for brown leaf spots with rings and a yellow edge.",
+      "actions": [
+        {
+          "id": "tomato_early_blight-care",
+          "text": {
+            "en": "Clear fallen diseased crop debris; ask your local adviser about safe disposal.",
+            "ta": "கீழே விழுந்த நோயுற்ற பயிர்க் கழிவுகளை அகற்றி, பாதுகாப்பாக அப்புறப்படுத்த உள்ளூர் ஆலோசகரிடம் கேளுங்கள்."
+          },
+          "source_ids": [
+            "T01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "ringed spots on older lower leaves and any spread upwards",
+          "ta": "பழைய கீழ் இலைகளில் வளையப் புள்ளிகள் மற்றும் மேல்நோக்கிய பரவல்"
+        },
+        "context": {
+          "en": "leaf wetness after irrigation and fallen crop debris",
+          "ta": "பாசனத்துக்குப் பின் இலை ஈரம் மற்றும் கீழே விழுந்த பயிர்க் கழிவுகள்"
+        }
+      }
+    },
+    {
+      "id": "tomato_late_blight",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato late blight",
+        "ta": "தக்காளி பின்பருவ இலைக்கருகல்"
+      },
+      "symptom_ids": [
+        "water_soaked",
+        "white_mould",
+        "rapid",
+        "fruit_rot"
+      ],
+      "check": {
+        "en": "Check for spreading dark wet lesions and white growth beneath leaves.",
+        "ta": "பரவும் கருமையான ஈரப் புள்ளிகளையும் இலையின் அடிப்புற வெள்ளை பூஞ்சையையும் பாருங்கள்."
+      },
+      "source_ids": [
+        "T02"
+      ],
+      "urgent": true,
+      "aliases": [
+        "Tomato late blight",
+        "தக்காளி பின்பருவ இலைக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato late blight on tomato leaves. Check for spreading dark wet lesions and white growth beneath leaves.",
+      "actions": [
+        {
+          "id": "tomato_late_blight-care",
+          "text": {
+            "en": "Check field drainage and obtain prompt local assessment of spreading lesions.",
+            "ta": "வயலின் வடிகாலைச் சரிபார்த்து, பரவும் புள்ளிகளை உள்ளூர் வேளாண் நிபுணரிடம் உடனே காட்டுங்கள்."
+          },
+          "source_ids": [
+            "T02"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "wet patches, white growth under leaves, stems and fruit",
+          "ta": "ஈரப் புள்ளிகள், இலையின் கீழ் வெள்ளை வளர்ச்சி, தண்டுகள் மற்றும் பழங்கள்"
+        },
+        "context": {
+          "en": "recent rain, prolonged wetness and speed of spread",
+          "ta": "அண்மைய மழை, நீண்ட நேர ஈரம் மற்றும் பரவும் வேகம்"
+        }
+      }
+    },
+    {
+      "id": "tomato_bacterial_wilt",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato bacterial wilt",
+        "ta": "தக்காளி பாக்டீரியா வாடல்"
+      },
+      "symptom_ids": [
+        "wilt",
+        "rapid",
+        "stem_ooze",
+        "vascular"
+      ],
+      "check": {
+        "en": "Sudden whole-plant wilt needs assessment; drought and root damage can look similar.",
+        "ta": "திடீர் முழுச்செடி வாடலை நிபுணர் ஆய்வு செய்ய வேண்டும்; வறட்சியும் வேர் சேதமும் இதுபோல் தோன்றலாம்."
+      },
+      "source_ids": [
+        "T03"
+      ],
+      "urgent": true,
+      "aliases": [
+        "Tomato bacterial wilt",
+        "தக்காளி பாக்டீரியா வாடல்"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato bacterial wilt on tomato leaves. Sudden whole-plant wilt needs assessment; drought and root damage can look similar.",
+      "actions": [
+        {
+          "id": "tomato_bacterial_wilt-care",
+          "text": {
+            "en": "Keep soil and tools from affected patches away from healthy plants; seek a diagnosis.",
+            "ta": "பாதித்த பகுதியின் மண்ணையும் கருவிகளையும் ஆரோக்கியமான செடிகளுக்கு எடுத்துச் செல்லாமல் நோய் ஆய்வு பெறுங்கள்."
+          },
+          "source_ids": [
+            "T03"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "wilting of individual branches versus the whole plant",
+          "ta": "தனிக் கிளைகள் அல்லது முழுச் செடியின் வாடல்"
+        },
+        "context": {
+          "en": "soil wetness and the pattern of affected plants",
+          "ta": "மண் ஈரம் மற்றும் பாதித்த செடிகள் காணப்படும் இடங்கள்"
+        }
+      }
+    },
+    {
+      "id": "tomato_bacterial_canker",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato bacterial canker",
+        "ta": "தக்காளி பாக்டீரியா தண்டுப் புற்று"
+      },
+      "symptom_ids": [
+        "stem_cracks",
+        "fruit_spots",
+        "white_halo",
+        "wilt"
+      ],
+      "check": {
+        "en": "Look for stem cracking and small fruit spots with a pale halo.",
+        "ta": "தண்டு வெடிப்பையும் வெளிர் வளையத்துடன் உள்ள சிறிய காய்ப் புள்ளிகளையும் பாருங்கள்."
+      },
+      "source_ids": [
+        "T04"
+      ],
+      "urgent": true,
+      "aliases": [
+        "Tomato bacterial canker",
+        "தக்காளி பாக்டீரியா தண்டுப் புற்று"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato bacterial canker on tomato leaves. Look for stem cracking and small fruit spots with a pale halo.",
+      "actions": [
+        {
+          "id": "tomato_bacterial_canker-care",
+          "text": {
+            "en": "Clean tools between plants and avoid transferring affected plant material.",
+            "ta": "செடிகளுக்கு இடையே பயன்படுத்தும் கருவிகளைச் சுத்தம் செய்து, பாதித்த தாவரப் பகுதிகளைப் பரப்பாமல் இருங்கள்."
+          },
+          "source_ids": [
+            "T04"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "stem cracks and pale-bordered spots on fruit",
+          "ta": "தண்டு வெடிப்புகள் மற்றும் வெளிர் ஓரமுள்ள பழப்புள்ளிகள்"
+        },
+        "context": {
+          "en": "recent pruning and tools shared between plants",
+          "ta": "அண்மைய கிளை வெட்டுதல் மற்றும் செடிகளிடையே பயன்படுத்திய கருவிகள்"
+        }
+      }
+    },
+    {
+      "id": "tomato_bacterial_spot",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato bacterial spot",
+        "ta": "தக்காளி பாக்டீரியா இலைப்புள்ளி"
+      },
+      "symptom_ids": [
+        "water_soaked",
+        "brown_spots",
+        "fruit_spots",
+        "yellow_halo"
+      ],
+      "check": {
+        "en": "Check for small wet leaf spots and rough raised spots on green fruit.",
+        "ta": "சிறிய ஈரமான இலைப்புள்ளிகளும் பச்சைக் காய்களில் சொரசொரப்பான மேடான புள்ளிகளும் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "N01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Tomato bacterial spot",
+        "தக்காளி பாக்டீரியா இலைப்புள்ளி"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato bacterial spot on tomato leaves. Check for small wet leaf spots and rough raised spots on green fruit.",
+      "actions": [
+        {
+          "id": "tomato_bacterial_spot-care",
+          "text": {
+            "en": "Ask an adviser to distinguish bacterial spot from other leaf spots before treatment.",
+            "ta": "சிகிச்சைக்கு முன் மற்ற இலைப்புள்ளி நோய்களிலிருந்து இதை வேறுபடுத்த நிபுணரிடம் காட்டுங்கள்."
+          },
+          "source_ids": [
+            "N01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "small leaf spots and spots on fruit",
+          "ta": "சிறிய இலைப்புள்ளிகள் மற்றும் பழப்புள்ளிகள்"
+        },
+        "context": {
+          "en": "splashing irrigation water and wet-leaf handling",
+          "ta": "பாசன நீர் தெறித்தல் மற்றும் ஈர இலைகளைக் கையாளுதல்"
+        }
+      }
+    },
+    {
+      "id": "tomato_leaf_curl",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato leaf curl disease",
+        "ta": "தக்காளி இலைச்சுருட்டு நோய்"
+      },
+      "symptom_ids": [
+        "curl",
+        "stunting",
+        "whitefly"
+      ],
+      "check": {
+        "en": "Check curled young leaves, poor growth and whiteflies; other causes also curl leaves.",
+        "ta": "சுருண்ட இளம் இலைகள், குறைந்த வளர்ச்சி, வெள்ளை ஈ உள்ளதா பாருங்கள்; வேறு காரணங்களாலும் இலை சுருளலாம்."
+      },
+      "source_ids": [
+        "N01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Tomato leaf curl disease",
+        "தக்காளி இலைச்சுருட்டு நோய்"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato leaf curl disease on tomato leaves. Check curled young leaves, poor growth and whiteflies; other causes also curl leaves.",
+      "actions": [
+        {
+          "id": "tomato_leaf_curl-care",
+          "text": {
+            "en": "Observe whiteflies on leaf undersides and seek advice before removing plants.",
+            "ta": "இலையின் அடிப்புறத்தில் வெள்ளை ஈ உள்ளதா கவனித்து, செடிகளை அகற்றும் முன் ஆலோசனை பெறுங்கள்."
+          },
+          "source_ids": [
+            "N01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "curled young leaves, plant height and whiteflies",
+          "ta": "சுருண்ட இளம் இலைகள், செடியின் உயரம் மற்றும் வெள்ளை ஈக்கள்"
+        },
+        "context": {
+          "en": "the nursery batch and nearby affected seedlings",
+          "ta": "நாற்றுத் தொகுதி மற்றும் அருகில் பாதித்த நாற்றுகள்"
+        }
+      }
+    },
+    {
+      "id": "rice_blast",
+      "crop": "rice",
+      "name": {
+        "en": "Rice blast",
+        "ta": "நெல் குலைநோய்"
+      },
+      "symptom_ids": [
+        "spindle",
+        "grey_center",
+        "neck_damage",
+        "brown_spots"
+      ],
+      "check": {
+        "en": "Look for spindle-shaped grey-centred lesions; also inspect the panicle neck.",
+        "ta": "சாம்பல் மையமுள்ள கண் வடிவப் புள்ளிகளையும் கதிரின் கழுத்துப் பகுதியையும் பாருங்கள்."
+      },
+      "source_ids": [
+        "R01",
+        "R02"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Rice blast",
+        "நெல் குலைநோய்"
+      ],
+      "visual_prompt": "a close-up photograph of Rice blast on rice leaves. Look for spindle-shaped grey-centred lesions; also inspect the panicle neck.",
+      "actions": [
+        {
+          "id": "rice_blast-care",
+          "text": {
+            "en": "Avoid extra nitrogen beyond the advised schedule; manage weed hosts on bunds.",
+            "ta": "பரிந்துரைத்த அளவுக்கு மேல் தழைச்சத்து இடாதீர்கள்; வரப்புகளில் நோயைத் தாங்கும் களைகளை நிர்வகியுங்கள்."
+          },
+          "source_ids": [
+            "R01",
+            "R02"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "spindle-shaped leaf spots and damaged panicle necks",
+          "ta": "கண் வடிவ இலைப்புள்ளிகள் மற்றும் பாதித்த கதிர்க் கழுத்துகள்"
+        },
+        "context": {
+          "en": "crop growth stage and recent nitrogen use",
+          "ta": "பயிரின் வளர்ச்சி நிலை மற்றும் அண்மைய தழைச்சத்துப் பயன்பாடு"
+        }
+      }
+    },
+    {
+      "id": "rice_brown_spot",
+      "crop": "rice",
+      "name": {
+        "en": "Rice brown spot",
+        "ta": "நெல் பழுப்புப்புள்ளி நோய்"
+      },
+      "symptom_ids": [
+        "oval",
+        "brown_spots",
+        "yellow_halo",
+        "grain_spots"
+      ],
+      "check": {
+        "en": "Look for oval brown spots with yellow edges and discoloured grains.",
+        "ta": "மஞ்சள் ஓரத்துடன் முட்டை வடிவப் பழுப்புப் புள்ளிகளும் நிறம் மாறிய தானியங்களும் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "R03"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Rice brown spot",
+        "நெல் பழுப்புப்புள்ளி நோய்"
+      ],
+      "visual_prompt": "a close-up photograph of Rice brown spot on rice leaves. Look for oval brown spots with yellow edges and discoloured grains.",
+      "actions": [
+        {
+          "id": "rice_brown_spot-care",
+          "text": {
+            "en": "Document leaf and grain symptoms for a local crop and nutrient assessment.",
+            "ta": "உள்ளூர் பயிர் மற்றும் ஊட்டச்சத்து ஆய்வுக்காக இலை, தானிய அறிகுறிகளைப் பதிவு செய்யுங்கள்."
+          },
+          "source_ids": [
+            "R03"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "oval brown leaf spots and discoloured grain",
+          "ta": "முட்டை வடிவ பழுப்பு இலைப்புள்ளிகள் மற்றும் நிறம் மாறிய மணிகள்"
+        },
+        "context": {
+          "en": "water and nutrient stress history",
+          "ta": "நீர் மற்றும் ஊட்டச்சத்துப் பற்றாக்குறை விவரங்கள்"
+        }
+      }
+    },
+    {
+      "id": "rice_bacterial_blight",
+      "crop": "rice",
+      "name": {
+        "en": "Rice bacterial leaf blight",
+        "ta": "நெல் பாக்டீரியா இலைக்கருகல்"
+      },
+      "symptom_ids": [
+        "wavy_edge",
+        "straw",
+        "water_soaked",
+        "stem_ooze"
+      ],
+      "check": {
+        "en": "Look for wet leaf-edge streaks turning straw coloured with uneven margins.",
+        "ta": "இலை ஓரத்தில் ஈரமான கோடுகள் ஒழுங்கற்ற விளிம்புடன் வைக்கோல் நிறமாக மாறுகிறதா பாருங்கள்."
+      },
+      "source_ids": [
+        "R04"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Rice bacterial leaf blight",
+        "நெல் பாக்டீரியா இலைக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Rice bacterial leaf blight on rice leaves. Look for wet leaf-edge streaks turning straw coloured with uneven margins.",
+      "actions": [
+        {
+          "id": "rice_bacterial_blight-care",
+          "text": {
+            "en": "Avoid clipping leaf tips or adding extra nitrogen without local advice.",
+            "ta": "உள்ளூர் ஆலோசனையின்றி இலை நுனிகளை வெட்டவோ கூடுதல் தழைச்சத்து இடவோ வேண்டாம்."
+          },
+          "source_ids": [
+            "R04"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "yellowing leaf edges and wilting plants",
+          "ta": "மஞ்சளாகும் இலை ஓரங்கள் மற்றும் வாடும் செடிகள்"
+        },
+        "context": {
+          "en": "recent storms, leaf injury and irrigation flow",
+          "ta": "அண்மைய புயல், இலைக் காயங்கள் மற்றும் பாசன நீரோட்டம்"
+        }
+      }
+    },
+    {
+      "id": "rice_sheath_blight",
+      "crop": "rice",
+      "name": {
+        "en": "Rice sheath blight",
+        "ta": "நெல் இலைஉறைக் கருகல்"
+      },
+      "symptom_ids": [
+        "sheath",
+        "grey_center",
+        "oval"
+      ],
+      "check": {
+        "en": "Inspect leaf sheaths near water level for grey lesions with darker borders.",
+        "ta": "நீர் மட்டத்தின் அருகிலுள்ள இலை உறைகளில் கருமையான ஓரமுள்ள சாம்பல் புள்ளிகளைப் பாருங்கள்."
+      },
+      "source_ids": [
+        "R05"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Rice sheath blight",
+        "நெல் இலைஉறைக் கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Rice sheath blight on rice leaves. Inspect leaf sheaths near water level for grey lesions with darker borders.",
+      "actions": [
+        {
+          "id": "rice_sheath_blight-care",
+          "text": {
+            "en": "Do not let irrigation water flow from affected plots into healthy plots.",
+            "ta": "பாதித்த வயலில் இருந்து ஆரோக்கியமான வயலுக்கு பாசன நீர் செல்லாமல் பார்த்துக்கொள்ளுங்கள்."
+          },
+          "source_ids": [
+            "R05"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "sheath lesions near water level and upward spread",
+          "ta": "நீர் மட்டத்தின் அருகில் இலைஉறைப் புள்ளிகள் மற்றும் மேல்நோக்கிய பரவல்"
+        },
+        "context": {
+          "en": "water level, dense growth and nitrogen use",
+          "ta": "நீர் மட்டம், அடர்ந்த வளர்ச்சி மற்றும் தழைச்சத்துப் பயன்பாடு"
+        }
+      }
+    },
+    {
+      "id": "banana_sigatoka",
+      "crop": "banana",
+      "name": {
+        "en": "Banana Sigatoka leaf spot",
+        "ta": "வாழை சிகடோகா இலைப்புள்ளி"
+      },
+      "symptom_ids": [
+        "yellow_streak",
+        "grey_center",
+        "dry_leaf"
+      ],
+      "check": {
+        "en": "Look for yellow streaks developing into brown spots with pale centres.",
+        "ta": "மஞ்சள் கோடுகள் வெளிர் மையமுள்ள பழுப்புப் புள்ளிகளாக மாறுகிறதா பாருங்கள்."
+      },
+      "source_ids": [
+        "B01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Banana Sigatoka leaf spot",
+        "வாழை சிகடோகா இலைப்புள்ளி"
+      ],
+      "visual_prompt": "a close-up photograph of Banana Sigatoka leaf spot on banana leaves. Look for yellow streaks developing into brown spots with pale centres.",
+      "actions": [
+        {
+          "id": "banana_sigatoka-care",
+          "text": {
+            "en": "Check drainage and reduce crowding with advice; retain functional green leaves.",
+            "ta": "வடிகாலைச் சரிபார்த்து ஆலோசனையுடன் நெருக்கத்தைக் குறையுங்கள்; செயல்படும் பச்சை இலைகளைப் பாதுகாக்கவும்."
+          },
+          "source_ids": [
+            "B01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "yellow streaks and grey patches on older leaves",
+          "ta": "பழைய இலைகளில் மஞ்சள் கோடுகள் மற்றும் சாம்பல் திட்டுகள்"
+        },
+        "context": {
+          "en": "wetness, crowding and the remaining green leaves",
+          "ta": "ஈரம், செடிகளின் நெருக்கம் மற்றும் மீதமுள்ள பச்சை இலைகள்"
+        }
+      }
+    },
+    {
+      "id": "banana_fusarium_wilt",
+      "crop": "banana",
+      "name": {
+        "en": "Banana Fusarium wilt",
+        "ta": "வாழை பனாமா வாடல்"
+      },
+      "symptom_ids": [
+        "wilt",
+        "older",
+        "vascular"
+      ],
+      "check": {
+        "en": "Older leaves yellow and wilt; internal vascular browning requires expert examination.",
+        "ta": "பழைய இலைகள் மஞ்சளாகி வாடும்; உட்புற திசுக்களின் பழுப்பு நிறத்தை நிபுணர் ஆய்வு செய்ய வேண்டும்."
+      },
+      "source_ids": [
+        "B01"
+      ],
+      "urgent": true,
+      "aliases": [
+        "Banana Fusarium wilt",
+        "வாழை பனாமா வாடல்"
+      ],
+      "visual_prompt": "a close-up photograph of Banana Fusarium wilt on banana leaves. Older leaves yellow and wilt; internal vascular browning requires expert examination.",
+      "actions": [
+        {
+          "id": "banana_fusarium_wilt-care",
+          "text": {
+            "en": "Keep soil, tools and suckers from affected areas away from other plants.",
+            "ta": "பாதித்த இடத்திலுள்ள மண், கருவிகள், வாழைக் கன்றுகளை மற்ற செடிகளுக்கு எடுத்துச் செல்லாதீர்கள்."
+          },
+          "source_ids": [
+            "B01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "yellowing and wilting of older leaves",
+          "ta": "பழைய இலைகளின் மஞ்சள் நிறம் மற்றும் வாடல்"
+        },
+        "context": {
+          "en": "movement of soil, tools and planting suckers",
+          "ta": "மண், கருவிகள் மற்றும் நடவுக் கன்றுகளின் இடமாற்றம்"
+        }
+      }
+    },
+    {
+      "id": "chilli_anthracnose",
+      "crop": "chilli",
+      "name": {
+        "en": "Chilli anthracnose / die-back",
+        "ta": "மிளகாய் பழஅழுகல் மற்றும் நுனிக்கருகல்"
+      },
+      "symptom_ids": [
+        "fruit_rot",
+        "dieback",
+        "flower_drop",
+        "black_spots"
+      ],
+      "check": {
+        "en": "Check dark fruit lesions, flower loss and twigs drying from the tip.",
+        "ta": "கருமையான காய்ப் புள்ளிகள், பூ உதிர்வு, நுனியிலிருந்து கிளைகள் காய்தல் ஆகியவற்றைப் பாருங்கள்."
+      },
+      "source_ids": [
+        "C01",
+        "C03"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Chilli anthracnose / die-back",
+        "மிளகாய் பழஅழுகல் மற்றும் நுனிக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Chilli anthracnose / die-back on chilli leaves. Check dark fruit lesions, flower loss and twigs drying from the tip.",
+      "actions": [
+        {
+          "id": "chilli_anthracnose-care",
+          "text": {
+            "en": "Separate visibly damaged fruit from healthy harvested fruit and seek crop advice.",
+            "ta": "தெளிவாக சேதமடைந்த காய்களை ஆரோக்கியமான அறுவடைக் காய்களிலிருந்து பிரித்து வேளாண் ஆலோசனை பெறுங்கள்."
+          },
+          "source_ids": [
+            "C01",
+            "C03"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "sunken fruit lesions, rotting fruit and dying tips",
+          "ta": "பழங்களில் குழிவான புள்ளிகள், பழ அழுகல் மற்றும் கருகும் நுனிகள்"
+        },
+        "context": {
+          "en": "rain and fruit damage on nearby plants",
+          "ta": "மழை மற்றும் அருகிலுள்ள செடிகளின் பழப் பாதிப்பு"
+        }
+      }
+    },
+    {
+      "id": "chilli_bacterial_spot",
+      "crop": "chilli",
+      "name": {
+        "en": "Chilli bacterial leaf spot",
+        "ta": "மிளகாய் பாக்டீரியா இலைப்புள்ளி"
+      },
+      "symptom_ids": [
+        "water_soaked",
+        "black_spots",
+        "fruit_spots",
+        "defoliation"
+      ],
+      "check": {
+        "en": "Look for dark greasy leaf spots and raised wet spots on fruit.",
+        "ta": "இலைகளில் கருமையான எண்ணெய்ப்பசை போன்ற புள்ளிகளும் காய்களில் மேடான ஈரப் புள்ளிகளும் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "C02"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Chilli bacterial leaf spot",
+        "மிளகாய் பாக்டீரியா இலைப்புள்ளி"
+      ],
+      "visual_prompt": "a close-up photograph of Chilli bacterial leaf spot on chilli leaves. Look for dark greasy leaf spots and raised wet spots on fruit.",
+      "actions": [
+        {
+          "id": "chilli_bacterial_spot-care",
+          "text": {
+            "en": "Maintain field sanitation; use disease-free planting material for future planting.",
+            "ta": "வயலைச் சுத்தமாக வைத்திருங்கள்; அடுத்த நடவுக்கு நோயற்ற நடவுப் பொருளைப் பயன்படுத்துங்கள்."
+          },
+          "source_ids": [
+            "C02"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "dark leaf spots, leaf fall and fruit spots",
+          "ta": "கருமையான இலைப்புள்ளிகள், இலை உதிர்வு மற்றும் பழப்புள்ளிகள்"
+        },
+        "context": {
+          "en": "water splash and recent handling",
+          "ta": "நீர் தெறித்தல் மற்றும் அண்மையில் செடிகளைக் கையாண்ட விதம்"
+        }
+      }
+    },
+    {
+      "id": "maize_common_rust",
+      "crop": "maize",
+      "name": {
+        "en": "Maize common rust",
+        "ta": "மக்காச்சோளத் துருநோய்"
+      },
+      "symptom_ids": [
+        "pustules",
+        "brown_spots"
+      ],
+      "check": {
+        "en": "Check for powdery cinnamon-brown pustules on both leaf surfaces.",
+        "ta": "இலையின் இரு பக்கங்களிலும் பழுப்புநிறப் பொடி போன்ற புடைப்புகள் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "M02"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Maize common rust",
+        "மக்காச்சோளத் துருநோய்"
+      ],
+      "visual_prompt": "a close-up photograph of Maize common rust on maize leaves. Check for powdery cinnamon-brown pustules on both leaf surfaces.",
+      "actions": [
+        {
+          "id": "maize_common_rust-care",
+          "text": {
+            "en": "Clear old crop remains and discuss weed-host management with an adviser.",
+            "ta": "பழைய பயிர்க் கழிவுகளை அகற்றி, நோயைத் தாங்கும் களைகளின் மேலாண்மை குறித்து ஆலோசனை பெறுங்கள்."
+          },
+          "source_ids": [
+            "M02"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "raised rust-coloured pustules on both leaf surfaces",
+          "ta": "இலையின் இருபக்கங்களிலும் துரு நிறப் புடைப்புகள்"
+        },
+        "context": {
+          "en": "crop age and symptoms on old versus new leaves",
+          "ta": "பயிரின் வயது மற்றும் பழைய, புதிய இலைகளின் அறிகுறிகள்"
+        }
+      }
+    },
+    {
+      "id": "maize_leaf_blight",
+      "crop": "maize",
+      "name": {
+        "en": "Maize leaf blight",
+        "ta": "மக்காச்சோள இலைக்கருகல்"
+      },
+      "symptom_ids": [
+        "cigar",
+        "grey_center",
+        "older",
+        "dry_leaf"
+      ],
+      "check": {
+        "en": "Look for long grey-green or tan lesions along the leaf.",
+        "ta": "இலையின் நீளவாக்கில் நீண்ட சாம்பல் பச்சை அல்லது பழுப்புப் புள்ளிகளைப் பாருங்கள்."
+      },
+      "source_ids": [
+        "M01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Maize leaf blight",
+        "மக்காச்சோள இலைக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Maize leaf blight on maize leaves. Look for long grey-green or tan lesions along the leaf.",
+      "actions": [
+        {
+          "id": "maize_leaf_blight-care",
+          "text": {
+            "en": "Arrange safe disposal of infected crop residues with local guidance.",
+            "ta": "உள்ளூர் வழிகாட்டுதலுடன் பாதித்த பயிர்க் கழிவுகளைப் பாதுகாப்பாக அப்புறப்படுத்துங்கள்."
+          },
+          "source_ids": [
+            "M01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "long cigar-shaped patches and drying lower leaves",
+          "ta": "நீண்ட சுருட்டு வடிவப் புள்ளிகள் மற்றும் காயும் கீழ் இலைகள்"
+        },
+        "context": {
+          "en": "humid weather and spread to leaves near the cob",
+          "ta": "ஈரமான வானிலை மற்றும் கதிரின் அருகிலுள்ள இலைகளுக்குப் பரவல்"
+        }
+      }
+    },
+    {
+      "id": "groundnut_early_spot",
+      "crop": "groundnut",
+      "name": {
+        "en": "Groundnut early leaf spot",
+        "ta": "நிலக்கடலை முன்பருவ இலைப்புள்ளி"
+      },
+      "symptom_ids": [
+        "brown_spots",
+        "yellow_halo",
+        "older",
+        "oval"
+      ],
+      "check": {
+        "en": "Look for brown upper-leaf spots with a conspicuous yellow halo.",
+        "ta": "இலையின் மேற்புறத்தில் தெளிவான மஞ்சள் வளையத்துடன் பழுப்புப் புள்ளிகளைப் பாருங்கள்."
+      },
+      "source_ids": [
+        "G01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Groundnut early leaf spot",
+        "நிலக்கடலை முன்பருவ இலைப்புள்ளி"
+      ],
+      "visual_prompt": "a close-up photograph of Groundnut early leaf spot on groundnut leaves. Look for brown upper-leaf spots with a conspicuous yellow halo.",
+      "actions": [
+        {
+          "id": "groundnut_early_spot-care",
+          "text": {
+            "en": "Collect fallen infected debris and seek locally appropriate disposal advice.",
+            "ta": "கீழே விழுந்த பாதித்த பயிர்க் கழிவுகளைச் சேகரித்து, உள்ளூருக்கு ஏற்ற முறையில் அகற்ற ஆலோசனை பெறுங்கள்."
+          },
+          "source_ids": [
+            "G01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "brown yellow-bordered spots on older leaves",
+          "ta": "பழைய இலைகளில் மஞ்சள் ஓரமுள்ள பழுப்புப் புள்ளிகள்"
+        },
+        "context": {
+          "en": "rain and fallen affected leaves",
+          "ta": "மழை மற்றும் கீழே விழுந்த பாதித்த இலைகள்"
+        }
+      }
+    },
+    {
+      "id": "groundnut_late_spot",
+      "crop": "groundnut",
+      "name": {
+        "en": "Groundnut late leaf spot",
+        "ta": "நிலக்கடலை பின்பருவ இலைப்புள்ளி"
+      },
+      "symptom_ids": [
+        "black_spots",
+        "defoliation",
+        "older"
+      ],
+      "check": {
+        "en": "Look for darker spots merging into patches and early leaf fall.",
+        "ta": "கருமையான புள்ளிகள் இணைந்து படர்வதும் இலைகள் முன்கூட்டியே உதிர்வதும் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "G01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Groundnut late leaf spot",
+        "நிலக்கடலை பின்பருவ இலைப்புள்ளி"
+      ],
+      "visual_prompt": "a close-up photograph of Groundnut late leaf spot on groundnut leaves. Look for darker spots merging into patches and early leaf fall.",
+      "actions": [
+        {
+          "id": "groundnut_late_spot-care",
+          "text": {
+            "en": "Remove fallen diseased debris from the field using locally advised disposal.",
+            "ta": "உள்ளூர் ஆலோசனைப்படி வயலில் விழுந்த நோயுற்ற கழிவுகளை அகற்றுங்கள்."
+          },
+          "source_ids": [
+            "G01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "dark spots under leaves and leaf fall",
+          "ta": "இலையின் கீழ் கருமையான புள்ளிகள் மற்றும் இலை உதிர்வு"
+        },
+        "context": {
+          "en": "crop age and the rate of leaf loss",
+          "ta": "பயிரின் வயது மற்றும் இலை உதிரும் வேகம்"
+        }
+      }
+    },
+    {
+      "id": "potato_early_blight",
+      "crop": "potato",
+      "name": {
+        "en": "Potato early blight",
+        "ta": "உருளைக்கிழங்கு முன்பருவ இலைக்கருகல்"
+      },
+      "symptom_ids": [
+        "rings",
+        "brown_spots",
+        "older",
+        "yellow_halo"
+      ],
+      "check": {
+        "en": "Look for ringed brown lesions, often on older leaves.",
+        "ta": "பொதுவாகப் பழைய இலைகளில் வளையங்களுடன் பழுப்புப் புள்ளிகள் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "P01",
+        "P03"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Potato early blight",
+        "உருளைக்கிழங்கு முன்பருவ இலைக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Potato early blight on potato leaves. Look for ringed brown lesions, often on older leaves.",
+      "actions": [
+        {
+          "id": "potato_early_blight-care",
+          "text": {
+            "en": "Keep a record of symptoms and review irrigation and nutrition with an adviser.",
+            "ta": "அறிகுறிகளைப் பதிவு செய்து, பாசனம் மற்றும் ஊட்டச்சத்தை ஆலோசகருடன் மதிப்பிடுங்கள்."
+          },
+          "source_ids": [
+            "P01",
+            "P03"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "ringed spots on older potato leaves and upward spread",
+          "ta": "பழைய உருளைக்கிழங்கு இலைகளில் வளையப் புள்ளிகள் மற்றும் மேல்நோக்கிய பரவல்"
+        },
+        "context": {
+          "en": "leaf wetness after irrigation and crop debris",
+          "ta": "பாசனத்துக்குப் பின் இலை ஈரம் மற்றும் பயிர்க் கழிவுகள்"
+        }
+      }
+    },
+    {
+      "id": "potato_late_blight",
+      "crop": "potato",
+      "name": {
+        "en": "Potato late blight",
+        "ta": "உருளைக்கிழங்கு பின்பருவ இலைக்கருகல்"
+      },
+      "symptom_ids": [
+        "water_soaked",
+        "white_mould",
+        "rapid",
+        "black_spots"
+      ],
+      "check": {
+        "en": "Check expanding dark wet lesions and white growth on leaf undersides.",
+        "ta": "பெரிதாகும் கருமையான ஈரப் புள்ளிகளையும் இலையின் அடிப்புற வெள்ளை பூஞ்சையையும் பாருங்கள்."
+      },
+      "source_ids": [
+        "P02"
+      ],
+      "urgent": true,
+      "aliases": [
+        "Potato late blight",
+        "உருளைக்கிழங்கு பின்பருவ இலைக்கருகல்"
+      ],
+      "visual_prompt": "a close-up photograph of Potato late blight on potato leaves. Check expanding dark wet lesions and white growth on leaf undersides.",
+      "actions": [
+        {
+          "id": "potato_late_blight-care",
+          "text": {
+            "en": "Do not keep suspect infected tubers as planting seed; obtain urgent crop advice.",
+            "ta": "பாதித்திருக்கக்கூடிய கிழங்குகளை விதைக்காகச் சேமிக்காதீர்கள்; உடனடி வேளாண் ஆலோசனை பெறுங்கள்."
+          },
+          "source_ids": [
+            "P02"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "wet leaf patches, underside white growth and stem damage",
+          "ta": "ஈர இலைப்புள்ளிகள், இலையின் கீழ் வெள்ளை வளர்ச்சி மற்றும் தண்டுப் பாதிப்பு"
+        },
+        "context": {
+          "en": "recent rain, prolonged wetness and speed of spread",
+          "ta": "அண்மைய மழை, நீண்ட நேர ஈரம் மற்றும் பரவும் வேகம்"
+        }
+      }
+    },
+    {
+      "id": "tomato_septoria",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato Septoria leaf spot",
+        "ta": "தக்காளி செப்டோரியா இலைப்புள்ளி"
+      },
+      "symptom_ids": [
+        "grey_center",
+        "small_spots",
+        "dark_border"
+      ],
+      "check": {
+        "en": "Check for many small leaf spots with grey centres and dark margins.",
+        "ta": "சாம்பல் நிற மையமும் கருமையான ஓரமும் உள்ள பல சிறிய இலைப்புள்ளிகள் உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "N01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Tomato Septoria leaf spot",
+        "தக்காளி செப்டோரியா இலைப்புள்ளி"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato Septoria leaf spot on tomato leaves.",
+      "actions": [
+        {
+          "id": "tomato_septoria-care",
+          "text": {
+            "en": "Ask your local adviser about removing affected leaves and disposing of them safely.",
+            "ta": "பாதித்த இலைகளை அகற்றுவது மற்றும் பாதுகாப்பாக அப்புறப்படுத்துவது குறித்து உள்ளூர் ஆலோசகரிடம் கேளுங்கள்."
+          },
+          "source_ids": [
+            "N01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "small dark-bordered spots on lower and new leaves",
+          "ta": "கீழ் மற்றும் புதிய இலைகளில் கருமையான ஓரமுள்ள சிறிய புள்ளிகள்"
+        },
+        "context": {
+          "en": "leaf wetness and contact with affected leaves",
+          "ta": "இலை ஈரம் மற்றும் பாதித்த இலைகளுடன் தொடர்பு"
+        }
+      }
+    },
+    {
+      "id": "tomato_mosaic",
+      "crop": "tomato",
+      "name": {
+        "en": "Tomato mosaic",
+        "ta": "தக்காளி தேமல் நோய்"
+      },
+      "symptom_ids": [
+        "mottling",
+        "distorted",
+        "stunting"
+      ],
+      "check": {
+        "en": "Check for uneven light and dark green patches, distorted leaves and reduced growth.",
+        "ta": "வெளிர் மற்றும் அடர் பச்சைத் திட்டுகள், உருமாறிய இலைகள், வளர்ச்சிக் குறைவு உள்ளனவா பாருங்கள்."
+      },
+      "source_ids": [
+        "N01"
+      ],
+      "urgent": false,
+      "aliases": [
+        "Tomato mosaic",
+        "தக்காளி தேமல் நோய்"
+      ],
+      "visual_prompt": "a close-up photograph of Tomato mosaic on tomato leaves.",
+      "actions": [
+        {
+          "id": "tomato_mosaic-care",
+          "text": {
+            "en": "Avoid carrying plant sap between plants on hands or tools; get expert confirmation before replacing affected plants.",
+            "ta": "கைகள் அல்லது கருவிகள் மூலம் செடியின் சாற்றை மற்ற செடிகளுக்குப் பரப்புவதைத் தவிருங்கள். பாதித்த செடிகளை மாற்றும் முன் நிபுணரிடம் உறுதி செய்யுங்கள்."
+          },
+          "source_ids": [
+            "N01"
+          ],
+          "basis": "source_adapted"
+        }
+      ],
+      "monitoring": {
+        "site": {
+          "en": "mottling and distortion of new leaves",
+          "ta": "புதிய இலைகளில் தேமல் மற்றும் உருமாற்றம்"
+        },
+        "context": {
+          "en": "recent plant handling and seedling source",
+          "ta": "அண்மையில் செடிகளைக் கையாண்ட விதம் மற்றும் நாற்றுகளின் மூலம்"
+        }
+      }
+    }
+  ]
+}

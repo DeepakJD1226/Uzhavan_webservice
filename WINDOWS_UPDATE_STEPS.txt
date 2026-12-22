@@ -1,0 +1,31 @@
+UZHAVAN AIR 2.0 — WINDOWS UPDATE
+
+1. Stop the current server: press Ctrl+C in its terminal.
+2. Back up F:\UzhavanAIR_Full_Project\UzhavanAIR.
+3. Extract this ZIP. Copy the files inside its UzhavanAIR folder into
+   F:\UzhavanAIR_Full_Project\UzhavanAIR, replacing the old source files.
+   Keep your existing .venv, .env and models folders.
+4. Open PowerShell in that folder and run:
+
+   .\UPDATE_WINDOWS.bat
+
+5. Wait until the checks finish successfully, then run:
+
+   .\START_WINDOWS.bat
+
+6. Open http://127.0.0.1:8000 and press Ctrl+F5.
+7. The page footer should say UZHAVAN AIR 2.0.
+8. Click New case between different plants. Review voice transcripts before analysing.
+
+UPDATE_WINDOWS downloads the new plant classifier and Tamil voice.
+If an older model is missing, run:
+   .venv\Scripts\python.exe scripts\download_models.py --all
+   .venv\Scripts\python.exe scripts\doctor.py
+
+For a fresh installation, use Python 3.12 (64-bit) and SETUP_WINDOWS.bat.
+Python 3.13 can remain installed, but the project's environment must use 3.11 or 3.12.
+16 GB RAM is recommended. Local CPU report generation can take several minutes.
+
+Photo coverage: tomato, potato, maize and bell pepper.
+Rice, banana and groundnut currently use symptom text/voice guidance.
+Listen to examples\tamil_voice_sample\tamil.wav to review the new voice.

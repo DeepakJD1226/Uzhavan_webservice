@@ -1,0 +1,21 @@
+﻿condition_id,crop,name_en,name_ta,source_ids,source_urls,expert_reviewed
+tomato_early_blight,tomato,Tomato early blight,தக்காளி முன்பருவ இலைக்கருகல்,T01,https://agritech.tnau.ac.in/crop_protection/tomato_diseases_2.html,no
+tomato_late_blight,tomato,Tomato late blight,தக்காளி பின்பருவ இலைக்கருகல்,T02,https://agritech.tnau.ac.in/crop_protection/tomato_diseases_8.html,no
+tomato_bacterial_wilt,tomato,Tomato bacterial wilt,தக்காளி பாக்டீரியா வாடல்,T03,https://agritech.tnau.ac.in/crop_protection/tomato_diseases_5.html,no
+tomato_bacterial_canker,tomato,Tomato bacterial canker,தக்காளி பாக்டீரியா தண்டுப் புற்று,T04,https://agritech.tnau.ac.in/crop_protection/tomato_diseases_9.html,no
+tomato_bacterial_spot,tomato,Tomato bacterial spot,தக்காளி பாக்டீரியா இலைப்புள்ளி,N01,https://nhb.gov.in/pdf/vegetable/tomato/tom002.pdf,no
+tomato_leaf_curl,tomato,Tomato leaf curl disease,தக்காளி இலைச்சுருட்டு நோய்,N01,https://nhb.gov.in/pdf/vegetable/tomato/tom002.pdf,no
+rice_blast,rice,Rice blast,நெல் குலைநோய்,R01;R02,https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_1.html;https://agritech.tnau.ac.in/crop_protection/rice_diseases/another%20methods_rice_1.html,no
+rice_brown_spot,rice,Rice brown spot,நெல் பழுப்புப்புள்ளி நோய்,R03,https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_2.html,no
+rice_bacterial_blight,rice,Rice bacterial leaf blight,நெல் பாக்டீரியா இலைக்கருகல்,R04,https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_3.html,no
+rice_sheath_blight,rice,Rice sheath blight,நெல் இலைஉறைக் கருகல்,R05,https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_6.html,no
+banana_sigatoka,banana,Banana Sigatoka leaf spot,வாழை சிகடோகா இலைப்புள்ளி,B01,https://agritech.tnau.ac.in/expert_system/banana/cropprotection.html,no
+banana_fusarium_wilt,banana,Banana Fusarium wilt,வாழை பனாமா வாடல்,B01,https://agritech.tnau.ac.in/expert_system/banana/cropprotection.html,no
+chilli_anthracnose,chilli,Chilli anthracnose / die-back,மிளகாய் பழஅழுகல் மற்றும் நுனிக்கருகல்,C01;C03,https://agritech.tnau.ac.in/crop_protection/chilli_diseases_2.html;https://agritech.tnau.ac.in/crop_protection/chilli_phdiseases_2.html,no
+chilli_bacterial_spot,chilli,Chilli bacterial leaf spot,மிளகாய் பாக்டீரியா இலைப்புள்ளி,C02,https://agritech.tnau.ac.in/crop_protection/chilli_diseases_4.html,no
+maize_common_rust,maize,Maize common rust,மக்காச்சோளத் துருநோய்,M02,https://agritech.tnau.ac.in/crop_protection/maize_disease_new/maize_4.html,no
+maize_leaf_blight,maize,Maize leaf blight,மக்காச்சோள இலைக்கருகல்,M01,https://agritech.tnau.ac.in/crop_protection/maize_disease_new/maize_2.html,no
+groundnut_early_spot,groundnut,Groundnut early leaf spot,நிலக்கடலை முன்பருவ இலைப்புள்ளி,G01,https://agritech.tnau.ac.in/org_farm/orgfarm_prac_agri_groundnut_diseases.html,no
+groundnut_late_spot,groundnut,Groundnut late leaf spot,நிலக்கடலை பின்பருவ இலைப்புள்ளி,G01,https://agritech.tnau.ac.in/org_farm/orgfarm_prac_agri_groundnut_diseases.html,no
+potato_early_blight,potato,Potato early blight,உருளைக்கிழங்கு முன்பருவ இலைக்கருகல்,P01;P03,https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_potato_2.html;https://ipm.ucanr.edu/agriculture/potato/early-blight/,no
+potato_late_blight,potato,Potato late blight,உருளைக்கிழங்கு பின்பருவ இலைக்கருகல்,P02,https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_veg_potato_1.html,no

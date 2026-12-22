@@ -1,0 +1,5 @@
+UZHAVAN AIR 2.0
+
+Existing installation: stop server, back up folder, copy new source files, run UPDATE_WINDOWS.bat, then START_WINDOWS.bat and Ctrl+F5.
+New installation: Python 3.12 (64-bit), SETUP_WINDOWS.bat, START_WINDOWS.bat.
+See README.md for coverage and model requirements.

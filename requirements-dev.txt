@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==8.3.5
+scikit-learn==1.6.1
+jiwer==3.1.0
+sacrebleu==2.5.1

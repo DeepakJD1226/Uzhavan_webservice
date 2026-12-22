@@ -1,0 +1,11 @@
+{
+  "language": "ta",
+  "scope": "short_voice_sample",
+  "text_sha256": "b91857b24f7412314dafe7aae86c3a3c0144034342c9f0a4c4fb1e76f02f1858",
+  "filename": "tamil.wav",
+  "engine": "mms-tam",
+  "model": "facebook/mms-tts-tam",
+  "duration_seconds": 12.64,
+  "segments": 4,
+  "fallback": false
+}
