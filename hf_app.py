@@ -24,5 +24,6 @@ except ImportError:
     pass
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", os.getenv("GRADIO_SERVER_PORT", "7860")))
+    port = int(os.getenv("GRADIO_SERVER_PORT", "7860"))
+    print(f"Starting Uzhavan AIR 2.0 on 0.0.0.0:{port} (SPACE_ID={os.getenv('SPACE_ID', '')})", flush=True)
     uvicorn.run(fastapi_app, host="0.0.0.0", port=port)
