@@ -155,10 +155,18 @@ class Assistant:
         reason = "crop_conflict" if conflict else (
             "image_text_conflict" if retrieval.get("decision_reason") == "image_text_conflict" else None)
         candidate_rows = [r for r in retrieval["candidates"] if r["symptom_hits"] or r["named"]]
+        if not candidate_rows and image_path and (vision or {}).get("candidates"):
+            candidate_rows = [
+                {"condition_id": vc["condition_id"]}
+                for vc in vision["candidates"]
+                if vc.get("condition_id") in self.kb.conditions
+            ]
         if not c and not reason and image_path:
             reason = (vision or {}).get("state")
             if reason == "no_visible_disease" and hits:
                 reason = "image_text_conflict"
+            elif reason == "low_evidence" and candidate_rows:
+                reason = None
         advice = make_advice(self.kb, c, selected, uncertain=selected is None, urgent=urgent,
             out_of_scope=(crop == "auto" and not image_path), reason=reason, crop=crop,
             candidates=candidate_rows, vision=vision)

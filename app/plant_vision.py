@@ -100,7 +100,10 @@ class PlantVision:
     def predict_crop_siglip(self, image, crop, screen):
         import torch
         self.parent.load()
-        crops_to_check = [crop] if crop in SIGLIP_CROPS else sorted(SIGLIP_CROPS)
+        if crop in IMAGE_CROPS | SIGLIP_CROPS:
+            crops_to_check = [crop]
+        else:
+            crops_to_check = sorted(IMAGE_CROPS | SIGLIP_CROPS)
         records = [c for c in self.kb.conditions.values() if c["crop"] in crops_to_check]
         prompts = [c["visual_prompt"] for c in records]
         healthy_prompts = [
@@ -124,21 +127,21 @@ class PlantVision:
         if best_idx >= len(records):
             h_crop = healthy_prompts[best_idx - len(records)][0]
             return {
-                "mode": "siglip_crop_vision", "state": "no_visible_disease" if best_score >= 0.35 else "low_evidence",
-                "quality_issues": [], "reliable": False, "classification_supported": best_score >= 0.35,
+                "mode": "siglip_crop_vision", "state": "no_visible_disease" if best_score >= 0.30 else "low_evidence",
+                "quality_issues": [], "reliable": False, "classification_supported": best_score >= 0.30,
                 "top_condition": None, "detected_crop": h_crop,
                 "score": best_score, "margin": margin,
                 "score_kind": "relative_prompt_weight_not_probability",
                 "scope_screen": screen, "candidates": candidates,
             }
         winner = records[best_idx]
-        min_score = 0.30 if len(all_prompts) > 5 else 0.34
-        reliable = bool(best_score >= min_score and margin >= 0.02)
+        min_score = 0.20 if len(all_prompts) > 8 else 0.32
+        reliable = bool(best_score >= min_score and margin >= 0.015)
         return {
             "mode": "siglip_crop_vision",
             "state": "possible_match" if reliable else "low_evidence",
             "quality_issues": [], "reliable": reliable,
-            "classification_supported": reliable,
+            "classification_supported": reliable or bool(candidates),
             "top_condition": winner["id"], "detected_crop": winner["crop"],
             "predicted_label": winner["name"],
             "score": best_score, "margin": margin,
@@ -208,6 +211,8 @@ class PlantVision:
             inputs = self.processor(images=image, return_tensors="pt").to(self.settings.device)
             scores = torch.softmax(self.model(**inputs).logits[0].float(), dim=0).cpu().numpy()
         res = self.classify_scores(scores, crop, screen)
-        if crop == "auto" and res["state"] == "unsupported_crop":
-            return self.predict_crop_siglip(image, "auto", screen)
+        if res["state"] in ("low_evidence", "unsupported_crop"):
+            siglip_res = self.predict_crop_siglip(image, crop, screen)
+            if siglip_res["state"] != "low_evidence" or siglip_res["candidates"]:
+                return siglip_res
         return res
