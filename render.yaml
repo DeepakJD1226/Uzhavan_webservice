@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: uzhavan-air
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-lite.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: AIR_DENSE_ENABLED
+        value: "false"
+      - key: AIR_LLM_PROVIDER
+        value: "none"
+      - key: AIR_TTS_PROVIDER
+        value: "edge"
+      - key: AIR_REQUIRE_AUDIO
+        value: "false"
+      - key: AIR_LOW_MEMORY
+        value: "true"

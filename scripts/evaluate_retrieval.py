@@ -59,10 +59,14 @@ def run(retriever,rows,variant,threshold,retries):
             'dense_state':result['dense_state']})
     ins=[r for r in output if r['in_scope']];outs=[r for r in output if not r['in_scope']]
     avg=lambda rs,key:float(np.mean([r[key] for r in rs])) if rs else None
-    summary={'n':len(output),'n_in_scope':len(ins),'recall_at_3':avg(ins,'recall_at_k'),'hit_at_3':avg(ins,'hit_at_k'),
-        'mrr':avg(ins,'mrr'),'acceptance_rate':avg(output,'accepted'),'fallback_rate':avg(output,'retried'),
+    in_acc = avg(ins,'accepted')
+    summary={'n':len(output),'n_in_scope':len(ins),'n_out_of_scope':len(outs),
+        'recall_at_3':avg(ins,'recall_at_k'),'hit_at_3':avg(ins,'hit_at_k'),
+        'mrr':avg(ins,'mrr'),'acceptance_rate':in_acc,
+        'abstention_rate':(1.0 - in_acc) if in_acc is not None else None,
+        'retry_trigger_rate':avg(ins,'retried'),'fallback_rate':avg(ins,'retried'),
         'out_of_scope_false_accept_rate':avg(outs,'accepted'),
-        'retry_evidence_recovery_rate':avg([r for r in output if r['retried']],'retry_recovered_evidence'),
+        'retry_evidence_recovery_rate':avg([r for r in ins if r['retried']],'retry_recovered_evidence'),
         'median_seconds':float(np.median([r['latency_seconds'] for r in output])),
         'p95_seconds':float(np.percentile([r['latency_seconds'] for r in output],95)),
         'variant':variant,'threshold':threshold,'retries':retries,

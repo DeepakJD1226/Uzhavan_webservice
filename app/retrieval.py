@@ -181,11 +181,13 @@ class Retriever:
         if variant == "no_vision":
             image_scores = {}
         hit_names = sorted(self.kb.symptom_hits(text))
-        symptom_expansion = " ".join(self.kb.symptoms[h][0] for h in hit_names)
-        crop_name = self.kb.crops.get(crop, {}).get("name", {}).get("en", "plant")
+        symptom_expansion = " ".join(alias for h in hit_names for alias in self.kb.symptoms[h])
+        crop_info = self.kb.crops.get(crop, {})
+        crop_name = crop_info.get("name", {}).get("en", "plant")
+        crop_aliases = " ".join(crop_info.get("aliases", [])[:4])
         visual_names = " ".join(self.kb.conditions[k]["name"]["en"] for k in list(image_scores)[:2] if k in self.kb.conditions)
         queries = [text or f"{crop_name} {visual_names}",
-                   f"{crop_name} {symptom_expansion} {text}",
+                   f"{crop_name} {crop_aliases} {symptom_expansion} {text}",
                    f"{crop_name} {text} {visual_names} symptoms field identification",
                    f"{crop_name} {symptom_expansion} disease differential diagnosis"]
         if variant in ("single_pass", "no_retry"):
