@@ -3,8 +3,9 @@ title: Uzhavan AIR 2.0
 emoji: 🌿
 colorFrom: green
 colorTo: yellow
-sdk: docker
-app_port: 8000
+sdk: gradio
+sdk_version: "5.23.3"
+app_file: hf_app.py
 ---
 
 # Uzhavan AIR 2.0
