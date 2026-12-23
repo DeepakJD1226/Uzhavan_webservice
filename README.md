@@ -4,7 +4,7 @@ emoji: 🌿
 colorFrom: green
 colorTo: yellow
 sdk: gradio
-sdk_version: "6.34.0"
+sdk_version: "5.23.3"
 python_version: "3.12"
 app_file: hf_app.py
 ---
