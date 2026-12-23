@@ -37,7 +37,7 @@ class GroundedPlanner:
             prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
             inputs = self.tokenizer(prompt, return_tensors="pt").to(self.settings.device)
             with torch.inference_mode():
-                out = self.model.generate(**inputs, do_sample=False, max_new_tokens=120,
+                out = self.model.generate(**inputs, do_sample=False, max_new_tokens=64,
                     temperature=None, top_p=None, top_k=None, pad_token_id=self.tokenizer.eos_token_id)
             return self.tokenizer.decode(out[0,inputs["input_ids"].shape[1]:], skip_special_tokens=True)
 

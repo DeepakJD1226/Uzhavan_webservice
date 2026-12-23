@@ -30,6 +30,7 @@ LABELS = {
     "Healthy Corn (Maize) Plant": ("healthy_maize", "maize", "மக்காச்சோள இலையில் தெளிவான நோய் அறிகுறி தெரியவில்லை"),
 }
 IMAGE_CROPS = {"tomato", "potato", "chilli", "maize"}
+SIGLIP_CROPS = {"banana", "rice", "groundnut"}
 SCOPE_PROMPTS = [
     "a close-up photograph of a crop plant leaf with disease spots",
     "a close-up photograph of a healthy green plant leaf",
@@ -48,6 +49,7 @@ class PlantVision:
         self.settings, self.kb = parent.settings, parent.kb
         self.model = self.processor = None
         self.state = "not_loaded"
+        self._scope_text_features = None
 
     def load(self):
         if self.model is not None:
@@ -74,13 +76,77 @@ class PlantVision:
         import torch
         self.parent.load()
         with self.parent.lock, torch.inference_mode():
-            batch = self.parent.processor(images=image, text=SCOPE_PROMPTS,
-                padding="max_length", truncation=True, return_tensors="pt").to(self.settings.device)
-            scores = torch.softmax(self.parent.model(**batch).logits_per_image[0].float(), dim=0).cpu().numpy()
+            if self._scope_text_features is None:
+                text_inputs = self.parent.processor(text=SCOPE_PROMPTS, padding="max_length",
+                    truncation=True, return_tensors="pt").to(self.settings.device)
+                tf = self.parent.model.get_text_features(**text_inputs)
+                if not torch.is_tensor(tf):
+                    tf = getattr(tf, "pooler_output", tf)
+                self._scope_text_features = torch.nn.functional.normalize(tf.float(), dim=-1)
+            img_inputs = self.parent.processor(images=image, return_tensors="pt").to(self.settings.device)
+            imf = self.parent.model.get_image_features(**img_inputs)
+            if not torch.is_tensor(imf):
+                imf = getattr(imf, "pooler_output", imf)
+            imf = torch.nn.functional.normalize(imf.float(), dim=-1)
+            scale = self.parent.model.logit_scale.exp()
+            bias = getattr(self.parent.model, "logit_bias", 0.0)
+            logits = (imf @ self._scope_text_features.T) * scale + bias
+            scores = torch.softmax(logits[0].float(), dim=0).cpu().numpy()
         return {"leaf_like": bool(int(scores.argmax()) < 3 and float(scores[:3].sum()) >= .5),
                 "relative_leaf_weight": round(float(scores[:3].sum()), 4),
                 "best_prompt": SCOPE_PROMPTS[int(scores.argmax())],
                 "score_kind": "relative_prompt_weight_not_probability"}
+
+    def predict_crop_siglip(self, image, crop, screen):
+        import torch
+        self.parent.load()
+        crops_to_check = [crop] if crop in SIGLIP_CROPS else sorted(SIGLIP_CROPS)
+        records = [c for c in self.kb.conditions.values() if c["crop"] in crops_to_check]
+        prompts = [c["visual_prompt"] for c in records]
+        healthy_prompts = [
+            (cid, f"a close-up photograph of a healthy {self.kb.crops[cid]['name']['en'].split(' / ')[0]} plant leaf with no visible disease")
+            for cid in crops_to_check
+        ]
+        all_prompts = prompts + [hp[1] for hp in healthy_prompts]
+        with self.parent.lock, torch.inference_mode():
+            batch = self.parent.processor(images=image, text=all_prompts, padding="max_length",
+                truncation=True, return_tensors="pt").to(self.settings.device)
+            logits = self.parent.model(**batch).logits_per_image[0].float()
+            scores = torch.softmax(logits, dim=0).cpu().numpy()
+        order = np.argsort(scores)[::-1]
+        best_idx = int(order[0])
+        best_score = float(scores[best_idx])
+        margin = best_score - float(scores[order[1]]) if len(order) > 1 else best_score
+        candidates = [
+            {"condition_id": records[int(i)]["id"], "score": float(scores[int(i)])}
+            for i in order if int(i) < len(records)
+        ][:5]
+        if best_idx >= len(records):
+            h_crop = healthy_prompts[best_idx - len(records)][0]
+            return {
+                "mode": "siglip_crop_vision", "state": "no_visible_disease" if best_score >= 0.35 else "low_evidence",
+                "quality_issues": [], "reliable": False, "classification_supported": best_score >= 0.35,
+                "top_condition": None, "detected_crop": h_crop,
+                "score": best_score, "margin": margin,
+                "score_kind": "relative_prompt_weight_not_probability",
+                "scope_screen": screen, "candidates": candidates,
+            }
+        winner = records[best_idx]
+        min_score = 0.30 if len(all_prompts) > 5 else 0.34
+        reliable = bool(best_score >= min_score and margin >= 0.02)
+        return {
+            "mode": "siglip_crop_vision",
+            "state": "possible_match" if reliable else "low_evidence",
+            "quality_issues": [], "reliable": reliable,
+            "classification_supported": reliable,
+            "top_condition": winner["id"], "detected_crop": winner["crop"],
+            "predicted_label": winner["name"],
+            "score": best_score, "margin": margin,
+            "score_kind": "relative_prompt_weight_not_probability",
+            "calibration": "zero_shot_siglip_not_field_validated",
+            "model": self.settings.siglip_model,
+            "scope_screen": screen, "candidates": candidates,
+        }
 
     def classify_scores(self, scores, crop, scope=None):
         scores = np.asarray(scores)
@@ -130,13 +196,18 @@ class PlantVision:
         issues = self.parent.quality(image)
         if issues:
             return {**base, "state": "unclear", "quality_issues": issues}
-        if crop not in IMAGE_CROPS | {"auto"}:
+        if crop not in IMAGE_CROPS | SIGLIP_CROPS | {"auto"}:
             return {**base, "state": "crop_not_in_image_model", "quality_issues": []}
         screen = self.scope(image)
         if not screen["leaf_like"]:
             return {**base, "state": "not_leaf", "scope_screen": screen, "quality_issues": []}
+        if crop in SIGLIP_CROPS:
+            return self.predict_crop_siglip(image, crop, screen)
         self.load()
         with self.parent.lock, torch.inference_mode():
             inputs = self.processor(images=image, return_tensors="pt").to(self.settings.device)
             scores = torch.softmax(self.model(**inputs).logits[0].float(), dim=0).cpu().numpy()
-        return self.classify_scores(scores, crop, screen)
+        res = self.classify_scores(scores, crop, screen)
+        if crop == "auto" and res["state"] == "unsupported_crop":
+            return self.predict_crop_siglip(image, "auto", screen)
+        return res

@@ -222,3 +222,46 @@ def test_pwa_assets_and_hf_space_iframe(assistant, monkeypatch):
     monkeypatch.setenv("SPACE_ID", "demo/uzhavan-air")
     with TestClient(create_app(assistant.settings)) as client:
         assert "x-frame-options" not in client.get("/").headers
+
+
+def test_banana_rice_groundnut_photo_screening(assistant, monkeypatch, tmp_path):
+    from PIL import Image
+    import sys, contextlib
+    img_path = tmp_path / "banana.jpg"
+    arr = np.random.default_rng(7).integers(20, 220, (200, 200, 3), dtype=np.uint8)
+    Image.fromarray(arr).save(img_path)
+
+    adapter = PlantVision(assistant.vision)
+    assistant.vision.plant_adapter = adapter
+
+    class FakeTensor:
+        def __init__(self, arr): self.arr = arr
+        def __getitem__(self, idx): return FakeTensor(self.arr[idx])
+        def float(self): return self
+        def cpu(self): return self
+        def numpy(self): return self.arr
+        def exp(self): return np.exp(self.arr)
+        @property
+        def T(self): return FakeTensor(self.arr.T)
+    class FakeBatch(dict):
+        def to(self, device): return self
+
+    import torch
+    assistant.settings.low_memory = False
+    monkeypatch.setattr(assistant.vision, "load", lambda: None)
+    monkeypatch.setattr(adapter, "scope", lambda im: {"leaf_like": True, "relative_leaf_weight": 0.92})
+    # 3 prompts for banana: [banana_sigatoka, banana_fusarium_wilt, healthy_banana]
+    logits = torch.tensor([[4.0, 1.0, 0.5]])
+    monkeypatch.setattr(assistant.vision, "processor", lambda **kw: FakeBatch())
+    monkeypatch.setattr(assistant.vision, "model", lambda **kw: SimpleNamespace(logits_per_image=logits))
+
+    res = assistant.analyze(AnalyzeInput(crop="banana"), img_path)
+    assert res["advice"]["status"] == "possible_match"
+    assert res["vision"]["mode"] == "siglip_crop_vision"
+    assert res["vision"]["top_condition"] == "banana_sigatoka"
+
+    # Healthy banana wins
+    logits_healthy = torch.tensor([[0.5, 0.5, 4.5]])
+    monkeypatch.setattr(assistant.vision, "model", lambda **kw: SimpleNamespace(logits_per_image=logits_healthy))
+    res_h = assistant.analyze(AnalyzeInput(crop="banana"), img_path)
+    assert res_h["advice"]["status"] == "no_visible_disease"

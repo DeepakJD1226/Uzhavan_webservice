@@ -123,6 +123,9 @@ class Assistant:
                 if crop == "chilli":
                     warnings.append({"en": "The photo model uses bell pepper training images; local chilli varieties need additional validation.",
                         "ta": "பட மாதிரி குடைமிளகாய் படங்களில் பயிற்சி பெற்றது; உள்ளூர் மிளகாய் வகைகளுக்குக் கூடுதல் சரிபார்ப்பு தேவை."})
+            elif vision.get("mode") == "siglip_crop_vision":
+                warnings.append({"en": "This photo was screened using SigLIP visual-symptom matching for this crop; confirm the distinguishing signs before acting.",
+                    "ta": "இந்தப் படம் பயிர் அறிகுறி ஒப்பீட்டு மாதிரி மூலம் ஆய்வு செய்யப்பட்டது; நடவடிக்கை எடுக்கும் முன் முக்கிய அறிகுறிகளை உறுதி செய்யுங்கள்."})
             if vision.get("quality_issues"):
                 warnings.append({"en": "The photo has too little detail. Retake a sharp, well-lit close-up.",
                     "ta": "படத்தில் போதிய விவரம் இல்லை. நல்ல வெளிச்சத்தில் தெளிவான நெருக்கப் படத்தை மீண்டும் எடுங்கள்."})
