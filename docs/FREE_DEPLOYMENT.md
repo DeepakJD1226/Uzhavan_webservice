@@ -37,3 +37,4 @@ Because `UzhavanAIR 2.0` runs multiple neural models (`SigLIP`, `MobileNetV2`, `
 1. Sign in at https://railway.app → **New Project → Deploy from GitHub repo** → select `DeepakJD1226/Uzhavan_webservice`.
 2. Railway detects `Dockerfile` automatically and injects `$PORT`.
 3. Set `AIR_LOCAL_FILES_ONLY=false` in Railway Variables (and use `AIR_LOW_MEMORY=true` if allocated < 8 GB RAM).
+

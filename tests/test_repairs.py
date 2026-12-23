@@ -206,3 +206,19 @@ def test_healthy_or_out_of_distribution_advice_message(assistant):
     advice = make_advice(assistant.kb, None, None, uncertain=True, reason="healthy_or_out_of_distribution")
     assert advice.status == "needs_more_information"
     assert "non-leaf" in advice.title.en
+
+
+def test_pwa_assets_and_hf_space_iframe(assistant, monkeypatch):
+    from app.main import create_app
+    from fastapi.testclient import TestClient
+    with TestClient(create_app(assistant.settings)) as client:
+        assert client.get("/").headers["x-frame-options"] == "DENY"
+        m = client.get("/static/manifest.json")
+        assert m.status_code == 200 and m.json()["display"] == "standalone"
+        sw = client.get("/sw.js")
+        assert sw.status_code == 200 and "uzhavan-air-shell" in sw.text
+        assert client.get("/static/icon-192.png").status_code == 200
+        assert client.get("/static/icon-512.png").status_code == 200
+    monkeypatch.setenv("SPACE_ID", "demo/uzhavan-air")
+    with TestClient(create_app(assistant.settings)) as client:
+        assert "x-frame-options" not in client.get("/").headers

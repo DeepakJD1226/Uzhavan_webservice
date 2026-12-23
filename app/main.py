@@ -2,6 +2,7 @@ import asyncio
 import hmac
 import importlib.util
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -88,7 +89,8 @@ def create_app(settings=None):
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["X-Frame-Options"] = "DENY"
+        if not os.getenv("SPACE_ID"):
+            response.headers["X-Frame-Options"] = "DENY"
         if request.url.path == "/" or request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
         return response
@@ -113,6 +115,10 @@ def create_app(settings=None):
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(ROOT / "app/static/index.html")
+
+    @app.get("/sw.js", include_in_schema=False)
+    def service_worker():
+        return FileResponse(ROOT / "app/static/sw.js", media_type="application/javascript")
 
     app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
 

@@ -18,3 +18,4 @@ services:
         value: "false"
       - key: AIR_LOW_MEMORY
         value: "true"
+

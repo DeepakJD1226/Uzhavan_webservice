@@ -1,3 +1,12 @@
+---
+title: Uzhavan AIR 2.0
+emoji: 🌿
+colorFrom: green
+colorTo: yellow
+sdk: docker
+app_port: 8000
+---
+
 # Uzhavan AIR 2.0
 Tamil / English crop assistance with leaf photos, typed symptoms and Whisper voice input.
 Reports include bilingual explanations, seven days of care and observation, sources, and full Tamil neural narration.
