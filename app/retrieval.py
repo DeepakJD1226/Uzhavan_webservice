@@ -3,6 +3,7 @@
 Scores are heuristics, never probabilities. Reformulations cannot create new
 symptom evidence. Crop filtering stays active through every retry.
 """
+from difflib import SequenceMatcher
 import hashlib
 import json
 import re
@@ -22,6 +23,76 @@ def tokens(text):
     # Python's \w does not retain all Tamil vowel marks. Tokenise on whitespace
     # and punctuation instead, preserving complete Tamil grapheme sequences.
     return [t for t in re.split(r"[\s,.;:!?/()\[\]{}\"\-]+", norm(text)) if t]
+
+
+_TA_FOLD_TABLE = str.maketrans({
+    "ழ": "ல", "ள": "ல", "ண": "ந", "ன": "ந", "ற": "ர",
+    "ஜ": "ச", "ஞ": "ந", "ஷ": "ச", "ஸ": "ச",
+    "ஆ": "அ", "ஈ": "இ", "ஊ": "உ", "ஏ": "எ", "ஓ": "ஒ",
+    "ா": "", "ீ": "ி", "ூ": "ு", "ே": "ெ", "ோ": "ொ", "ை": "ய", "ௌ": "வ",
+})
+
+
+def asr_fold(text):
+    """Collapse Tamil vallinam sandhi (க், ச், த், ப்) and Whisper phonetic slips."""
+    s = norm(text)
+    s = re.sub(r"([கசதப])்(?=\s|$|[.,;!?])", "", s)
+    s = s.translate(_TA_FOLD_TABLE)
+    s = re.sub(r"([க-ஹ])்?\1+", r"\1", s)
+    return " ".join(s.split())
+
+
+def affirmative_clauses(text):
+    clauses = []
+    for cl in re.split(r"[.!?;\n]|\bbut\b|ஆனால்", norm(text)):
+        if re.search(r"\b(no|not|without|never|isn't|isnt|don't|doesn't)\b", cl):
+            continue
+        if any(x in cl for x in ("இல்லை", "இல்லாமல்", "கிடையாது")):
+            continue
+        if cl.strip():
+            clauses.append(cl)
+    return clauses
+
+
+def fuzzy_affirmative(text, phrase):
+    """ASR/typo repair bounded strictly to non-negated clauses of the original query."""
+    p = norm(phrase).strip()
+    if not p:
+        return False
+    p_words = p.split()
+    for cl in affirmative_clauses(text):
+        if p.isascii():
+            if len(p) < 5:
+                continue
+            cl_toks = tokens(cl)
+            n = len(p_words)
+            for k in range(max(1, n - 1), min(len(cl_toks), n + 1) + 1):
+                for i in range(len(cl_toks) - k + 1):
+                    win = " ".join(cl_toks[i : i + k])
+                    if abs(len(win) - len(p)) <= max(3, len(p) // 3) and SequenceMatcher(None, p, win).ratio() >= 0.82:
+                        return True
+        else:
+            fp = asr_fold(p)
+            fc = asr_fold(cl)
+            fp_nospace = fp.replace(" ", "")
+            cl_toks = fc.split()
+            if len(fp_nospace) >= 5 and fp_nospace in fc.replace(" ", ""):
+                return True
+            if len(p.replace(" ", "")) >= 4 and len(fp_nospace) >= 3 and any(t.startswith(fp_nospace) for t in cl_toks):
+                return True
+            fp_words = fp.split()
+            n = len(fp_words)
+            if len(fp_nospace) >= 6:
+                for k in range(n, min(len(cl_toks), n + 1) + 1):
+                    for i in range(len(cl_toks) - k + 1):
+                        win_words = cl_toks[i : i + k]
+                        if n == 1:
+                            if SequenceMatcher(None, fp, " ".join(win_words)).ratio() >= 0.80:
+                                return True
+                        elif k == n and all(SequenceMatcher(None, pw, ww).ratio() >= 0.65 for pw, ww in zip(fp_words, win_words)):
+                            if SequenceMatcher(None, fp, " ".join(win_words)).ratio() >= 0.78:
+                                return True
+    return False
 
 
 def affirmative(text, phrase):
@@ -64,12 +135,40 @@ class Knowledge:
         for source in self.sources.values():
             assert source["url"].startswith("https://")
 
-    def detect_crop(self, text):
-        matches = [k for k, c in self.crops.items() if any(affirmative(text, a) for a in c["aliases"])]
-        return matches[0] if len(matches) == 1 else "auto"
+    @staticmethod
+    def _fuzzy_crop_match(text, alias):
+        if alias.isascii():
+            return fuzzy_affirmative(text, alias)
+        def _ta_fold(s):
+            for src, dst in (("ழ", "ல"), ("ள", "ல"), ("ற", "ர"), ("ண", "ந")):
+                s = s.replace(src, dst)
+            return re.sub(r"(?:த்தில்|யில்|\u0bbfல்|கள்|க்கு|இல்|உம்|ச்|த்|ப்|க்)$", "", norm(s))
+        fa = _ta_fold(alias).replace(" ", "")
+        if len(fa) >= 4:
+            for cl in affirmative_clauses(text):
+                for tok in cl.split():
+                    ft = _ta_fold(tok)
+                    if len(ft) >= 4 and ft[0] == fa[0] and (
+                        ft == fa or (len(fa) >= 5 and SequenceMatcher(None, fa, ft).ratio() >= 0.84)
+                    ):
+                        return True
+        return False
 
-    def symptom_hits(self, text):
-        return {k for k, aliases in self.symptoms.items() if any(affirmative(text, a) for a in aliases)}
+    def detect_crop(self, text, fuzzy=False):
+        matches = [k for k, c in self.crops.items() if any(affirmative(text, a) for a in c["aliases"])]
+        if matches or not fuzzy:
+            return matches[0] if len(matches) == 1 else "auto"
+        fuzzy_matches = [k for k, c in self.crops.items()
+                         if any(affirmative(text, a) or self._fuzzy_crop_match(text, a) for a in c["aliases"])]
+        return fuzzy_matches[0] if len(fuzzy_matches) == 1 else "auto"
+
+    def symptom_hits(self, text, fuzzy=False):
+        if not fuzzy:
+            return {k for k, aliases in self.symptoms.items() if any(affirmative(text, a) for a in aliases)}
+        return {
+            k for k, aliases in self.symptoms.items()
+            if any(affirmative(text, a) or fuzzy_affirmative(text, a) for a in aliases)
+        }
 
     def document(self, c):
         parts = [c["name"]["en"], c["name"]["ta"], c["check"]["en"], c["check"]["ta"]]
@@ -121,8 +220,8 @@ class Retriever:
                 self.dense_state = "unavailable"
                 self.dense_error = type(exc).__name__
 
-    def search(self, query, crop, original, image_scores=None, dense=True):
-        hits = self.kb.symptom_hits(original)
+    def search(self, query, crop, original, image_scores=None, dense=True, fuzzy=False):
+        hits = self.kb.symptom_hits(original, fuzzy=fuzzy)
         eligible = [i for i, c in enumerate(self.records) if crop in ("auto", c["crop"])]
         if not eligible:
             return []
@@ -180,16 +279,18 @@ class Retriever:
             if vision and vision.get("reliable") else {})
         if variant == "no_vision":
             image_scores = {}
-        hit_names = sorted(self.kb.symptom_hits(text))
+        hit_names = sorted(self.kb.symptom_hits(text, fuzzy=False))
+        fuzzy_names = sorted(self.kb.symptom_hits(text, fuzzy=True))
         symptom_expansion = " ".join(alias for h in hit_names for alias in self.kb.symptoms[h])
+        repaired_expansion = " ".join(alias for h in fuzzy_names for alias in self.kb.symptoms[h])
         crop_info = self.kb.crops.get(crop, {})
         crop_name = crop_info.get("name", {}).get("en", "plant")
         crop_aliases = " ".join(crop_info.get("aliases", [])[:4])
         visual_names = " ".join(self.kb.conditions[k]["name"]["en"] for k in list(image_scores)[:2] if k in self.kb.conditions)
         queries = [text or f"{crop_name} {visual_names}",
-                   f"{crop_name} {crop_aliases} {symptom_expansion} {text}",
-                   f"{crop_name} {text} {visual_names} symptoms field identification",
-                   f"{crop_name} {symptom_expansion} disease differential diagnosis"]
+                   f"{crop_name} {crop_aliases} {repaired_expansion or symptom_expansion} {text}",
+                   f"{crop_name} {text} {repaired_expansion} {visual_names} symptoms field identification",
+                   f"{crop_name} {repaired_expansion or symptom_expansion} disease differential diagnosis"]
         if variant in ("single_pass", "no_retry"):
             limit = 0
         conflict = False
@@ -197,7 +298,7 @@ class Retriever:
             visual_id = vision["top_condition"]
             visual_signs = set(self.kb.conditions[visual_id]["symptom_ids"])
             # Original text must be able to contradict an otherwise confident photo.
-            evidence_rows = self.search(text, crop, text, {}, dense=False)
+            evidence_rows = self.search(text, crop, text, {}, dense=False, fuzzy=False)
             for row in evidence_rows:
                 if row["condition_id"] == visual_id:
                     continue
@@ -206,27 +307,40 @@ class Retriever:
                     conflict = True
         attempts, best, best_gate = [], [], False
         use_dense = variant != "bm25" and bool(original.strip())
+        resolved_crop = crop
         for attempt, q in enumerate(queries[:limit+1], 1):
-            rows = self.search(q, crop, original, image_scores, dense=use_dense)
+            # Pass 1 is strict; Retry 1 repairs symptoms; Retry 2 repairs distorted crop tokens when crop == "auto".
+            attempt_crop = crop
+            attempt_query = q
+            if attempt >= 3 and crop == "auto":
+                candidate_crop = self.kb.detect_crop(original, fuzzy=True)
+                if candidate_crop != "auto":
+                    attempt_crop = candidate_crop
+                    r_info = self.kb.crops.get(attempt_crop, {})
+                    r_name = r_info.get("name", {}).get("en", "plant")
+                    r_aliases = " ".join(r_info.get("aliases", [])[:4])
+                    attempt_query = f"{r_name} {r_aliases} {text} {repaired_expansion} {visual_names} symptoms field identification"
+            rows = self.search(attempt_query, attempt_crop, original, image_scores, dense=use_dense, fuzzy=(attempt > 1))
             top = rows[0] if rows else None
             margin = top["score"] - rows[1]["score"] if len(rows) > 1 else 0
             trusted_image = bool(vision and vision.get("reliable") and top and
                 top["condition_id"] == vision.get("top_condition") and variant != "no_vision")
             input_support = bool(top and (top["named"] or
                 (len(top["symptom_hits"]) >= 2 and margin >= .045) or trusted_image))
-            accepted = bool(not conflict and top and crop != "auto" and input_support and
+            accepted = bool(not conflict and top and attempt_crop != "auto" and input_support and
                 (top["score"] >= threshold or trusted_image))
-            attempts.append({"attempt": attempt, "query": q, "top_ids": [r["condition_id"] for r in rows[:3]],
+            attempts.append({"attempt": attempt, "query": attempt_query, "crop": attempt_crop,
+                "top_ids": [r["condition_id"] for r in rows[:3]],
                 "relevance_score": top["score"] if top else 0,
                 "margin": round(margin, 6), "accepted": accepted,
                 "reason": "image_text_conflict" if conflict else "supported_candidate" if accepted else "insufficient_or_ambiguous_original_evidence"})
-            if not best or (top and top["score"] > best[0]["score"]):
-                best, best_gate = rows, accepted
+            if not best or (accepted and not best_gate) or (accepted == best_gate and top and top["score"] > best[0]["score"]):
+                best, best_gate, resolved_crop = rows, accepted, attempt_crop
             if accepted:
-                best, best_gate = rows, True
+                best, best_gate, resolved_crop = rows, True, attempt_crop
                 break
         return {"accepted": best_gate, "decision_reason": "image_text_conflict" if conflict else
                 "supported_candidate" if best_gate else "insufficient_or_ambiguous_original_evidence",
-                "candidates": best[:3], "attempts": attempts,
+                "resolved_crop": resolved_crop, "candidates": best[:3], "attempts": attempts,
                 "dense_state": self.dense_state, "score_kind": "uncalibrated_relevance_heuristic",
                 "knowledge_version": self.kb.raw["version"]}

@@ -169,3 +169,49 @@ def test_llm_json_fences_do_not_skip_validation():
         parse_selection("Here is the result: "+json.dumps(value))
     with pytest.raises(ValueError):
         parse_selection(json.dumps({**value,"extra":"untrusted"}))
+
+
+def test_air_rag_retry_recovers_asr_and_typo_queries(service):
+    ta_asr = "தக்காலி சிடியில் ஏனோய் அரிகுரி இளைகளில் வழையங்களும் மன்ஜல் ஓரம்மும் கொண்ட பழுப்புப் புள்ளிகளைப் பாருங்கள்"
+    r_single = service.retriever.retrieve(ta_asr, "tomato", max_retries=0)
+    r_retry = service.retriever.retrieve(ta_asr, "tomato", max_retries=2)
+    assert not r_single["accepted"]
+    assert r_retry["accepted"]
+    assert r_retry["candidates"][0]["condition_id"] == "tomato_early_blight"
+    assert len(r_retry["attempts"]) == 2
+
+    en_typo = "My tomato older leaves have brwn spts with cncentric rngs and yellw halo"
+    assert not service.retriever.retrieve(en_typo, "tomato", max_retries=0)["accepted"]
+    r_en = service.retriever.retrieve(en_typo, "tomato", max_retries=2)
+    assert r_en["accepted"]
+    assert r_en["candidates"][0]["condition_id"] == "tomato_early_blight"
+
+
+def test_air_rag_fuzzy_retry_respects_negations(service):
+    assert not service.retriever.retrieve("I have no brwn spts and no cncentric rngs.", "tomato", max_retries=2)["accepted"]
+    assert not service.retriever.retrieve("பழுப்புப் புள்ளிகள் இல்லை. வழையங்களும் இல்லை.", "tomato", max_retries=2)["accepted"]
+
+
+def test_air_rag_retry2_staged_crop_recovery(service):
+    # Distorted English crop + distorted symptoms: r=0 and r=1 abstain, r=2 recovers tomato_early_blight
+    q_en = "tmato older leaves have brwn spts and cncentric rngs"
+    assert not service.retriever.retrieve(q_en, "auto", max_retries=0)["accepted"]
+    assert not service.retriever.retrieve(q_en, "auto", max_retries=1)["accepted"]
+    res_en = service.retriever.retrieve(q_en, "auto", max_retries=2)
+    assert res_en["accepted"]
+    assert res_en["resolved_crop"] == "tomato"
+    assert res_en["candidates"][0]["condition_id"] == "tomato_early_blight"
+    assert len(res_en["attempts"]) == 3
+
+    # Distorted Tamil ASR crop + distorted symptoms: staged recovery only at r=2
+    q_ta = "தக்காலி பழைய இலையில் பழுப்புப் புல்லிகள் மற்றும் வழையங்கள் உள்ளன"
+    assert not service.retriever.retrieve(q_ta, "auto", max_retries=0)["accepted"]
+    assert not service.retriever.retrieve(q_ta, "auto", max_retries=1)["accepted"]
+    res_ta = service.retriever.retrieve(q_ta, "auto", max_retries=2)
+    assert res_ta["accepted"]
+    assert res_ta["resolved_crop"] == "tomato"
+    assert res_ta["candidates"][0]["condition_id"] == "tomato_early_blight"
+    assert len(res_ta["attempts"]) == 3
+
+    # Ambiguous query with no crop token must still abstain at r=2
+    assert not service.retriever.retrieve("My leaves show brown spots and concentric rings.", "auto", max_retries=2)["accepted"]

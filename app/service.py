@@ -131,6 +131,8 @@ class Assistant:
                     "ta": "படத்தில் போதிய விவரம் இல்லை. நல்ல வெளிச்சத்தில் தெளிவான நெருக்கப் படத்தை மீண்டும் எடுங்கள்."})
         t = time.perf_counter()
         retrieval = self.retriever.retrieve(text, crop, vision)
+        if crop == "auto" and retrieval.get("resolved_crop", "auto") != "auto":
+            crop = retrieval["resolved_crop"]
         times["retrieval"] = time.perf_counter()-t
         self.release_models()
         if conflict:
